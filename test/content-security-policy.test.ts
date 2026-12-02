@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { IncomingMessage, ServerResponse, createServer } from "node:http";
 import { describe, it } from "node:test";
+import { runInNewContext } from "node:vm";
 
 import supertest from "supertest";
 
@@ -165,25 +166,30 @@ describe("Content-Security-Policy middleware", () => {
     });
   });
 
-  it("accepts non-array iterables for directive values", async () => {
+  it("accepts Sets for directive values", async () => {
     await checkCsp({
       middlewareArgs: [
         {
           useDefaults: false,
           directives: {
             "default-src": new Set(["'self'"]),
-            sandbox: {
-              [Symbol.iterator]: () => ({
-                next: () => ({
-                  done: true,
-                  value: undefined,
-                }),
-              }),
-            },
+            sandbox: new Set(),
           },
         },
       ],
       expectedDirectives: new Set(["default-src 'self'", "sandbox"]),
+    });
+  });
+
+  it("accepts Sets from another realm", async () => {
+    const context = { sources: new Set<string>() };
+    runInNewContext("sources = new Set([\"'self'\"])", context);
+
+    await checkCsp({
+      middlewareArgs: [
+        { useDefaults: false, directives: { defaultSrc: context.sources } },
+      ],
+      expectedDirectives: new Set(["default-src 'self'"]),
     });
   });
 
@@ -460,6 +466,28 @@ describe("Content-Security-Policy middleware", () => {
         },
       );
     }
+
+    const customIterable = {
+      [Symbol.iterator]: () => ({
+        next: () => ({ done: true, value: undefined }),
+      }),
+    };
+    assert.throws(
+      () => {
+        contentSecurityPolicy({
+          useDefaults: false,
+          directives: {
+            "default-src": "'self'",
+            // @ts-expect-error
+            "something-else": customIterable,
+          },
+        });
+      },
+      {
+        message:
+          /^Content-Security-Policy received an invalid directive value for "something-else"$/u,
+      },
+    );
 
     assert.throws(
       () => {
