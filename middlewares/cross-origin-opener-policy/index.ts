@@ -15,9 +15,9 @@ const ALLOWED_POLICIES = new Set([
   "unsafe-none",
 ]);
 
-function crossOriginOpenerPolicy({
+const crossOriginOpenerPolicy = ({
   policy = "same-origin",
-}: Readonly<CrossOriginOpenerPolicyOptions> = {}) {
+}: Readonly<CrossOriginOpenerPolicyOptions> = {}) => {
   if (!ALLOWED_POLICIES.has(policy)) {
     throw new Error(
       `Cross-Origin-Opener-Policy does not support the ${JSON.stringify(
@@ -25,15 +25,14 @@ function crossOriginOpenerPolicy({
       )} policy`,
     );
   }
-
-  return function crossOriginOpenerPolicyMiddleware(
+  return (
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
-  ): void {
+  ): void => {
     res.setHeader("Cross-Origin-Opener-Policy", policy);
     next();
   };
-}
+};
 
 export default crossOriginOpenerPolicy;
