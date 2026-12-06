@@ -27,9 +27,9 @@ const ALLOWED_TOKENS = new Set<ReferrerPolicyToken>([
   "",
 ]);
 
-function getHeaderValueFromOptions({
+const getHeaderValueFromOptions = ({
   policy = ["no-referrer"],
-}: Readonly<ReferrerPolicyOptions>): string {
+}: Readonly<ReferrerPolicyOptions>): string => {
   const tokens = typeof policy === "string" ? [policy] : policy;
 
   if (tokens.length === 0) {
@@ -55,7 +55,7 @@ function getHeaderValueFromOptions({
   });
 
   return tokens.join(",");
-}
+};
 
 function referrerPolicy(options: Readonly<ReferrerPolicyOptions> = {}) {
   const headerValue = getHeaderValueFromOptions(options);

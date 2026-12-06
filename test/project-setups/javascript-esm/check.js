@@ -14,35 +14,35 @@ const createApp = (middleware) =>
     });
   });
 
-async function testTopLevel() {
+const testTopLevel = async () => {
   const app = createApp(helmet());
   await supertest(app)
     .get("/")
     .expect(200, "Hello world")
     .expect("x-download-options", "noopen");
-}
+};
 
-async function testImportedMiddleware() {
+const testImportedMiddleware = async () => {
   const app = createApp(frameguard());
   await supertest(app)
     .get("/")
     .expect(200, "Hello world")
     .expect("x-frame-options", "SAMEORIGIN");
-}
+};
 
-async function testAttachedMiddleware() {
+const testAttachedMiddleware = async () => {
   const app = createApp(helmet.frameguard());
   await supertest(app)
     .get("/")
     .expect(200, "Hello world")
     .expect("x-frame-options", "SAMEORIGIN");
-}
+};
 
-async function main() {
+const main = async () => {
   await testTopLevel();
   await testImportedMiddleware();
   await testAttachedMiddleware();
-}
+};
 
 main().catch((err) => {
   console.error(err);

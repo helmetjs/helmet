@@ -223,11 +223,11 @@ const parseDirectives = ({
   return shouldUseStringResult ? stringResult : result;
 };
 
-function getHeaderValue(
+const getHeaderValue = (
   req: IncomingMessage,
   res: ServerResponse,
   normalizedDirectives: Readonly<ParsedDirectivesMap>,
-): string | Error {
+): string | Error => {
   const result: string[] = [];
 
   for (const [directiveName, rawDirectiveValue] of normalizedDirectives) {
@@ -264,7 +264,7 @@ function getHeaderValue(
   }
 
   return result.join(";");
-}
+};
 
 const contentSecurityPolicy: ContentSecurityPolicy =
   function contentSecurityPolicy(

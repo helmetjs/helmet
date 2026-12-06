@@ -11,31 +11,23 @@ const ALLOWED_PERMITTED_POLICIES = new Set([
   "all",
 ]);
 
-function getHeaderValueFromOptions({
+function xPermittedCrossDomainPolicies({
   permittedPolicies = "none",
-}: Readonly<XPermittedCrossDomainPoliciesOptions>): string {
-  if (ALLOWED_PERMITTED_POLICIES.has(permittedPolicies)) {
-    return permittedPolicies;
-  } else {
+}: Readonly<XPermittedCrossDomainPoliciesOptions> = {}) {
+  if (!ALLOWED_PERMITTED_POLICIES.has(permittedPolicies)) {
     throw new Error(
       `X-Permitted-Cross-Domain-Policies does not support ${JSON.stringify(
         permittedPolicies,
       )}`,
     );
   }
-}
-
-function xPermittedCrossDomainPolicies(
-  options: Readonly<XPermittedCrossDomainPoliciesOptions> = {},
-) {
-  const headerValue = getHeaderValueFromOptions(options);
 
   return function xPermittedCrossDomainPoliciesMiddleware(
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
   ) {
-    res.setHeader("X-Permitted-Cross-Domain-Policies", headerValue);
+    res.setHeader("X-Permitted-Cross-Domain-Policies", permittedPolicies);
     next();
   };
 }

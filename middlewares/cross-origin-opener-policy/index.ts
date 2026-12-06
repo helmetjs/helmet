@@ -15,31 +15,23 @@ const ALLOWED_POLICIES = new Set([
   "unsafe-none",
 ]);
 
-function getHeaderValueFromOptions({
+function crossOriginOpenerPolicy({
   policy = "same-origin",
-}: Readonly<CrossOriginOpenerPolicyOptions>): string {
-  if (ALLOWED_POLICIES.has(policy)) {
-    return policy;
-  } else {
+}: Readonly<CrossOriginOpenerPolicyOptions> = {}) {
+  if (!ALLOWED_POLICIES.has(policy)) {
     throw new Error(
       `Cross-Origin-Opener-Policy does not support the ${JSON.stringify(
         policy,
       )} policy`,
     );
   }
-}
-
-function crossOriginOpenerPolicy(
-  options: Readonly<CrossOriginOpenerPolicyOptions> = {},
-) {
-  const headerValue = getHeaderValueFromOptions(options);
 
   return function crossOriginOpenerPolicyMiddleware(
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
   ) {
-    res.setHeader("Cross-Origin-Opener-Policy", headerValue);
+    res.setHeader("Cross-Origin-Opener-Policy", policy);
     next();
   };
 }

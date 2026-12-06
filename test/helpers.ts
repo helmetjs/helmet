@@ -12,10 +12,10 @@ type MiddlewareFunction = (
   next: (err?: unknown) => unknown,
 ) => void;
 
-export async function check(
+export const check = async (
   middleware: MiddlewareFunction,
   expectedHeaders: Readonly<Record<string, string | null>>,
-) {
+) => {
   const app = createServer((req, res) => {
     res.setHeader("X-Powered-By", "Helmet test");
     middleware(req, res, (err) => {
@@ -46,4 +46,4 @@ export async function check(
   }
 
   return response;
-}
+};

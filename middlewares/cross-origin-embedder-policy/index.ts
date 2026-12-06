@@ -10,31 +10,23 @@ const ALLOWED_POLICIES = new Set([
   "unsafe-none",
 ]);
 
-function getHeaderValueFromOptions({
+function crossOriginEmbedderPolicy({
   policy = "require-corp",
-}: Readonly<CrossOriginEmbedderPolicyOptions>): string {
-  if (ALLOWED_POLICIES.has(policy)) {
-    return policy;
-  } else {
+}: Readonly<CrossOriginEmbedderPolicyOptions> = {}) {
+  if (!ALLOWED_POLICIES.has(policy)) {
     throw new Error(
       `Cross-Origin-Embedder-Policy does not support the ${JSON.stringify(
         policy,
       )} policy`,
     );
   }
-}
-
-function crossOriginEmbedderPolicy(
-  options: Readonly<CrossOriginEmbedderPolicyOptions> = {},
-) {
-  const headerValue = getHeaderValueFromOptions(options);
 
   return function crossOriginEmbedderPolicyMiddleware(
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
   ) {
-    res.setHeader("Cross-Origin-Embedder-Policy", headerValue);
+    res.setHeader("Cross-Origin-Embedder-Policy", policy);
     next();
   };
 }

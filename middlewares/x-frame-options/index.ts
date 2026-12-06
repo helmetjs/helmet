@@ -4,9 +4,9 @@ export type XFrameOptionsOptions = {
   action?: "deny" | "sameorigin";
 };
 
-function getHeaderValueFromOptions({
+const getHeaderValueFromOptions = ({
   action = "sameorigin",
-}: Readonly<XFrameOptionsOptions>): string {
+}: Readonly<XFrameOptionsOptions>): string => {
   const normalizedAction =
     typeof action === "string" ? action.toUpperCase() : action;
 
@@ -21,7 +21,7 @@ function getHeaderValueFromOptions({
         `X-Frame-Options received an invalid action ${JSON.stringify(action)}`,
       );
   }
-}
+};
 
 function xFrameOptions(options: Readonly<XFrameOptionsOptions> = {}) {
   const headerValue = getHeaderValueFromOptions(options);

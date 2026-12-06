@@ -8,7 +8,7 @@ export type StrictTransportSecurityOptions = {
   preload?: boolean;
 };
 
-function parseMaxAge(value: number = DEFAULT_MAX_AGE): number {
+const parseMaxAge = (value: number = DEFAULT_MAX_AGE): number => {
   if (value >= 0 && Number.isFinite(value)) {
     return Math.floor(value);
   } else {
@@ -18,11 +18,11 @@ function parseMaxAge(value: number = DEFAULT_MAX_AGE): number {
       )} is not a valid value for maxAge. Please choose a positive integer.`,
     );
   }
-}
+};
 
-function getHeaderValueFromOptions(
+const getHeaderValueFromOptions = (
   options: Readonly<StrictTransportSecurityOptions>,
-): string {
+): string => {
   if (Object.hasOwn(options, "maxage")) {
     throw new Error(
       "Strict-Transport-Security received an unsupported property, `maxage`. Did you mean to pass `maxAge`?",
@@ -45,7 +45,7 @@ function getHeaderValueFromOptions(
   }
 
   return directives.join("; ");
-}
+};
 
 function strictTransportSecurity(
   options: Readonly<StrictTransportSecurityOptions> = {},

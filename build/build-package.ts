@@ -33,9 +33,9 @@ const testFiles = path.join(rootDir, "test", "**");
 /**
  * Build a Helmet package into a tarball ready to be published with `npm publish`.
  */
-export async function buildAndPack(
+export const buildAndPack = async (
   middlewareToBuild?: string,
-): Promise<string> {
+): Promise<string> => {
   let entry: string;
   let esm: boolean;
   let packageOverrides: Record<string, unknown>;
@@ -82,16 +82,15 @@ export async function buildAndPack(
   const crushedTarball = await postPackCrush(npmPackedTarball);
 
   return crushedTarball;
-}
+};
 
-function temporaryDirectory(): Promise<string> {
-  return fs.mkdtemp(path.join(os.tmpdir(), "helmet"));
-}
+const temporaryDirectory = (): Promise<string> =>
+  fs.mkdtemp(path.join(os.tmpdir(), "helmet"));
 
-async function buildCjs({
+const buildCjs = async ({
   entry,
   distDir,
-}: Readonly<{ entry: string; distDir: string }>) {
+}: Readonly<{ entry: string; distDir: string }>) => {
   const outputPath = path.join(distDir, "index.cjs");
 
   console.log(`Building ${outputPath}...`);
@@ -113,12 +112,12 @@ async function buildCjs({
   await bundle.close();
 
   console.log(`Built ${outputPath}.`);
-}
+};
 
-async function buildMjs({
+const buildMjs = async ({
   entry,
   distDir,
-}: Readonly<{ entry: string; distDir: string }>) {
+}: Readonly<{ entry: string; distDir: string }>) => {
   const outputPath = path.join(distDir, "index.mjs");
 
   console.log(`Building ${outputPath}...`);
@@ -134,12 +133,12 @@ async function buildMjs({
   await bundle.close();
 
   console.log(`Built ${outputPath}.`);
-}
+};
 
-function rollupForJs({
+const rollupForJs = ({
   entry,
   distDir,
-}: Readonly<{ entry: string; distDir: string }>): Promise<RollupBuild> {
+}: Readonly<{ entry: string; distDir: string }>): Promise<RollupBuild> => {
   return rollup({
     input: entry,
     plugins: [
@@ -149,13 +148,13 @@ function rollupForJs({
       }),
     ],
   });
-}
+};
 
-async function buildTypes({
+const buildTypes = async ({
   esm,
   entry,
   distDir,
-}: Readonly<{ esm: boolean; entry: string; distDir: string }>) {
+}: Readonly<{ esm: boolean; entry: string; distDir: string }>) => {
   console.log("Building types...");
 
   const bundle = await rollup({
@@ -187,9 +186,9 @@ async function buildTypes({
   ]);
 
   await bundle.close();
-}
+};
 
-async function buildPackageJson({
+const buildPackageJson = async ({
   esm,
   packageOverrides,
   distDir,
@@ -197,7 +196,7 @@ async function buildPackageJson({
   esm: boolean;
   packageOverrides: Readonly<Record<string, unknown>>;
   distDir: string;
-}>) {
+}>) => {
   const outputPath = path.join(distDir, "package.json");
 
   console.log(`Building ${outputPath}...`);
@@ -261,22 +260,22 @@ async function buildPackageJson({
   await fs.writeFile(outputPath, JSON.stringify(packageJson));
 
   console.log(`Built ${outputPath}.`);
-}
+};
 
-async function readJsonObject(
+const readJsonObject = async (
   path: fsOriginal.PathLike,
-): Promise<Record<string, unknown>> {
+): Promise<Record<string, unknown>> => {
   const result: unknown = JSON.parse(await fs.readFile(path, "utf8"));
   if (typeof result !== "object" || result === null) {
     throw new Error("Got a non-object from JSON.parse()");
   }
   return result as Record<string, unknown>;
-}
+};
 
-async function copyStaticFiles({
+const copyStaticFiles = async ({
   filesToCopy,
   distDir,
-}: Readonly<{ filesToCopy: readonly string[]; distDir: string }>) {
+}: Readonly<{ filesToCopy: readonly string[]; distDir: string }>) => {
   await Promise.all(
     filesToCopy.map(async (source) => {
       const basename = path.basename(source);
@@ -286,9 +285,9 @@ async function copyStaticFiles({
       console.log(`Copied ${source} to ${dest}.`);
     }),
   );
-}
+};
 
-async function prePackCrush(distDir: string): Promise<void> {
+const prePackCrush = async (distDir: string): Promise<void> => {
   const files = (await fs.readdir(distDir))
     .map((file) => path.join(distDir, file))
     .filter((file) => path.extname(file) !== ".md");
@@ -314,9 +313,9 @@ async function prePackCrush(distDir: string): Promise<void> {
       console.log(`Crushed ${file}.`);
     }),
   );
-}
+};
 
-async function pack(distDir: string): Promise<string> {
+const pack = async (distDir: string): Promise<string> => {
   await npm(["pack"], { cwd: distDir });
 
   const tempDirFiles = await fs.readdir(distDir);
@@ -328,9 +327,9 @@ async function pack(distDir: string): Promise<string> {
   }
 
   return path.join(distDir, tarballName);
-}
+};
 
-async function postPackCrush(originalTarGz: string): Promise<string> {
+const postPackCrush = async (originalTarGz: string): Promise<string> => {
   const originalSize = (await fs.stat(originalTarGz)).size;
   console.log(`Crushing ${originalTarGz} (size: ${originalSize})...`);
 
@@ -357,7 +356,7 @@ async function postPackCrush(originalTarGz: string): Promise<string> {
     );
     return crushedTarGz;
   }
-}
+};
 
 const isMain =
   import.meta.url.startsWith("file:") &&

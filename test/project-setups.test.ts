@@ -16,7 +16,7 @@ const projectSetups = fs
   .filter((dirent) => dirent.isDirectory())
   .map((dirent) => dirent.name);
 
-async function buildHelmet(): Promise<string> {
+const buildHelmet = async (): Promise<string> => {
   // Unfortunately, we can't import `buildAndPack` directly.
   // Run it and get the last line: the tarball path.
   const { stdout } = await exec("npm run build");
@@ -26,7 +26,7 @@ async function buildHelmet(): Promise<string> {
     throw new Error("Couldn't parse tarball path from build output");
   }
   return result;
-}
+};
 
 const helmetTarballPromise = buildHelmet();
 

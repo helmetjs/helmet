@@ -104,9 +104,9 @@ type Helmet = {
   xssFilter: typeof xXssProtection;
 };
 
-function getMiddlewareFunctionsFromOptions(
+const getMiddlewareFunctionsFromOptions = (
   options: Readonly<HelmetOptions>,
-): MiddlewareFunction[] {
+): MiddlewareFunction[] => {
   const result: MiddlewareFunction[] = [];
 
   switch (options.contentSecurityPolicy) {
@@ -351,7 +351,7 @@ function getMiddlewareFunctionsFromOptions(
   }
 
   return result;
-}
+};
 
 const helmet: Helmet = Object.assign(
   function helmet(options: Readonly<HelmetOptions> = {}) {
@@ -373,7 +373,7 @@ const helmet: Helmet = Object.assign(
     ): void {
       let middlewareIndex = 0;
 
-      (function internalNext(err?: unknown) {
+      const internalNext = (err?: unknown) => {
         if (err) {
           next(err);
           return;
@@ -386,7 +386,9 @@ const helmet: Helmet = Object.assign(
         } else {
           next();
         }
-      })();
+      };
+
+      internalNext();
     };
   },
   {

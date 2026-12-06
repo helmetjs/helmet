@@ -30,7 +30,7 @@ const getOwn = <T extends object, K extends keyof T>(
   key: K,
 ): T[K] | undefined => (Object.hasOwn(obj, key) ? obj[key] : undefined);
 
-async function checkCsp({
+const checkCsp = async ({
   middlewareArgs,
   expectedHeader = "content-security-policy",
   expectedDirectives,
@@ -38,7 +38,7 @@ async function checkCsp({
   middlewareArgs: Parameters<typeof contentSecurityPolicy>;
   expectedHeader?: string;
   expectedDirectives: Set<string>;
-}>): Promise<void> {
+}>): Promise<void> => {
   const { header } = await check(contentSecurityPolicy(...middlewareArgs), {});
   const headerValue = getOwn(header, expectedHeader);
   assert(
@@ -47,7 +47,7 @@ async function checkCsp({
   );
   const actualDirectives = new Set(headerValue.split(";"));
   assert.deepEqual(actualDirectives, expectedDirectives);
-}
+};
 
 describe("Content-Security-Policy middleware", () => {
   it("sets a default policy when passed no directives", async () => {
