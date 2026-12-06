@@ -2,8 +2,9 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "categories": {
     "correctness": "error",
+    "nursery": "off",
     "pedantic": "error",
-    "nursery": "off"
+    "perf": "error"
   },
   "env": { "node": true },
   "ignorePatterns": ["/coverage/"],
