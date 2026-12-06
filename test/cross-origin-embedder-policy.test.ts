@@ -43,7 +43,8 @@ describe("Cross-Origin-Embedder-Policy middleware", () => {
     ];
     for (const policy of invalidValues) {
       assert.throws(
-        () => crossOriginEmbedderPolicy({ policy: policy as any }),
+        // @ts-expect-error
+        () => crossOriginEmbedderPolicy({ policy }),
         {
           message: /^Cross-Origin-Embedder-Policy does not support /u,
         },

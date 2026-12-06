@@ -44,7 +44,8 @@ describe("Cross-Origin-Opener-Policy middleware", () => {
       new String("same-origin"),
     ];
     for (const policy of invalidValues) {
-      assert.throws(() => crossOriginOpenerPolicy({ policy: policy as any }), {
+      // @ts-expect-error
+      assert.throws(() => crossOriginOpenerPolicy({ policy }), {
         message: /^Cross-Origin-Opener-Policy does not support /u,
       });
     }

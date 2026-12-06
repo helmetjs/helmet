@@ -25,8 +25,16 @@
     {
       "files": ["test/**/*"],
       "rules": {
+        "typescript/ban-ts-comment": [
+          "error",
+          {
+            "ts-expect-error": false,
+            "ts-ignore": true,
+            "ts-nocheck": true,
+            "ts-check": true
+          }
+        ],
         "typescript/no-base-to-string": "off",
-        "typescript/no-explicit-any": "off",
         "typescript/no-floating-promises": "off",
         "typescript/no-unsafe-argument": "off",
         "typescript/no-unsafe-assignment": "off",
@@ -37,9 +45,7 @@
       "files": ["test/project-setups/**"],
       "rules": {
         "typescript/no-require-imports": "off",
-        "typescript/no-unsafe-assignment": "off",
         "typescript/no-unsafe-call": "off",
-        "typescript/no-unsafe-member-access": "off"
       }
     }
   ]

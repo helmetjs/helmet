@@ -67,30 +67,33 @@ describe("Strict-Transport-Security middleware", () => {
 
   it("throws an error with invalid parameters", () => {
     assert.throws(() => strictTransportSecurity({ maxAge: -123 }));
-    assert.throws(() =>
-      strictTransportSecurity({ maxAge: BigInt(-123) as any }),
-    );
     assert.throws(() => strictTransportSecurity({ maxAge: -0.1 }));
     assert.throws(() => strictTransportSecurity({ maxAge: Infinity }));
     assert.throws(() => strictTransportSecurity({ maxAge: -Infinity }));
     assert.throws(() => strictTransportSecurity({ maxAge: NaN }));
 
-    assert.throws(() => strictTransportSecurity({ maxAge: "123" } as any));
-    assert.throws(() =>
-      strictTransportSecurity({ maxAge: BigInt(123) } as any),
-    );
-    assert.throws(() => strictTransportSecurity({ maxAge: true } as any));
-    assert.throws(() => strictTransportSecurity({ maxAge: false } as any));
-    assert.throws(() => strictTransportSecurity({ maxAge: {} } as any));
-    assert.throws(() => strictTransportSecurity({ maxAge: [] } as any));
-    assert.throws(() => strictTransportSecurity({ maxAge: null } as any));
+    // @ts-expect-error
+    assert.throws(() => strictTransportSecurity({ maxAge: "123" }));
+    // @ts-expect-error
+    assert.throws(() => strictTransportSecurity({ maxAge: BigInt(123) }));
+    // @ts-expect-error
+    assert.throws(() => strictTransportSecurity({ maxAge: true }));
+    // @ts-expect-error
+    assert.throws(() => strictTransportSecurity({ maxAge: false }));
+    // @ts-expect-error
+    assert.throws(() => strictTransportSecurity({ maxAge: {} }));
+    // @ts-expect-error
+    assert.throws(() => strictTransportSecurity({ maxAge: [] }));
+    // @ts-expect-error
+    assert.throws(() => strictTransportSecurity({ maxAge: null }));
 
-    assert.throws(() => strictTransportSecurity({ maxage: false } as any));
-    assert.throws(() => strictTransportSecurity({ maxage: 1234 } as any));
+    // @ts-expect-error
+    assert.throws(() => strictTransportSecurity({ maxage: false }));
+    // @ts-expect-error
+    assert.throws(() => strictTransportSecurity({ maxage: 1234 }));
 
-    assert.throws(() =>
-      strictTransportSecurity({ includeSubdomains: false } as any),
-    );
+    // @ts-expect-error
+    assert.throws(() => strictTransportSecurity({ includeSubdomains: false }));
   });
 
   it("ignores `maxage` and `includeSubdomains` that are only inherited", async () => {

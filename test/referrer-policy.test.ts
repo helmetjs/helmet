@@ -55,7 +55,8 @@ describe("Referrer-Policy middleware", () => {
   it("fails with a bad policy", () => {
     const invalidValues = ["foo", "sameorigin", "ORIGIN", 123, false, null, {}];
     for (const policy of invalidValues) {
-      assert.throws(() => referrerPolicy({ policy: policy as any }));
+      // @ts-expect-error
+      assert.throws(() => referrerPolicy({ policy }));
     }
   });
 

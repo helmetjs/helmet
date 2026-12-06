@@ -41,7 +41,8 @@ describe("Cross-Origin-Resource-Policy middleware", () => {
     ];
     for (const policy of invalidValues) {
       assert.throws(
-        () => crossOriginResourcePolicy({ policy: policy as any }),
+        // @ts-expect-error
+        () => crossOriginResourcePolicy({ policy }),
         { message: /^Cross-Origin-Resource-Policy does not support /u },
       );
     }

@@ -44,9 +44,8 @@ describe("X-Permitted-Cross-Domain-Policies middleware", () => {
     for (const permittedPolicies of invalidValues) {
       assert.throws(
         () =>
-          xPermittedCrossDomainPolicies({
-            permittedPolicies: permittedPolicies as any,
-          }),
+          // @ts-expect-error
+          xPermittedCrossDomainPolicies({ permittedPolicies }),
         { message: /^X-Permitted-Cross-Domain-Policies does not support /u },
       );
     }

@@ -26,10 +26,12 @@ describe("X-Frame-Options middleware", () => {
     });
 
     // These are not allowed by the types, but are supported.
-    await check(xFrameOptions({ action: "DENY" as any }), {
+    // @ts-expect-error
+    await check(xFrameOptions({ action: "DENY" }), {
       "x-frame-options": "DENY",
     });
-    await check(xFrameOptions({ action: "deNY" as any }), {
+    // @ts-expect-error
+    await check(xFrameOptions({ action: "deNY" }), {
       "x-frame-options": "DENY",
     });
   });
@@ -40,16 +42,20 @@ describe("X-Frame-Options middleware", () => {
     });
 
     // These are not allowed by the types, but are supported.
-    await check(xFrameOptions({ action: "SAMEORIGIN" as any }), {
+    // @ts-expect-error
+    await check(xFrameOptions({ action: "SAMEORIGIN" }), {
       "x-frame-options": "SAMEORIGIN",
     });
-    await check(xFrameOptions({ action: "sameORIGIN" as any }), {
+    // @ts-expect-error
+    await check(xFrameOptions({ action: "sameORIGIN" }), {
       "x-frame-options": "SAMEORIGIN",
     });
-    await check(xFrameOptions({ action: "SAME-ORIGIN" as any }), {
+    // @ts-expect-error
+    await check(xFrameOptions({ action: "SAME-ORIGIN" }), {
       "x-frame-options": "SAMEORIGIN",
     });
-    await check(xFrameOptions({ action: "same-origin" as any }), {
+    // @ts-expect-error
+    await check(xFrameOptions({ action: "same-origin" }), {
       "x-frame-options": "SAMEORIGIN",
     });
   });
@@ -66,7 +72,8 @@ describe("X-Frame-Options middleware", () => {
       // oxlint-disable-next-line no-new-wrappers
       new String("SAMEORIGIN"),
     ]) {
-      assert.throws(() => xFrameOptions({ action: action as any }), {
+      // @ts-expect-error
+      assert.throws(() => xFrameOptions({ action: action }), {
         message: /^X-Frame-Options received an invalid action /u,
       });
     }
