@@ -5,6 +5,7 @@
 ### Changed
 
 - **Breaking:** `Content-Security-Policy`: directive values must now be a string, an array, or a `Set`; other iterables are no longer accepted. See [#557](https://github.com/helmetjs/helmet/issues/557)
+- Some invalid inputs are now errors instead of warnings
 
 ## Unreleased
 

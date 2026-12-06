@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
-import { describe, it, type Mock, type TestContext } from "node:test";
+import { describe, it } from "node:test";
 
 import supertest from "supertest";
 
@@ -20,13 +20,6 @@ import xPermittedCrossDomainPolicies from "../middlewares/x-permitted-cross-doma
 import xPoweredBy from "../middlewares/x-powered-by";
 import xXssProtection from "../middlewares/x-xss-protection";
 import { check } from "./helpers";
-
-const mockWarn = (t: TestContext) => t.mock.method(console, "warn", () => {});
-
-const assertWarns = ({ mock }: Mock<() => unknown>, message: string): void => {
-  assert.equal(mock.callCount(), 1);
-  assert.deepEqual(mock.calls[0]?.arguments, [message]);
-};
 
 describe("helmet", () => {
   const topLevel = helmet.default;
@@ -101,6 +94,49 @@ describe("helmet", () => {
 
     // @ts-expect-error
     assert.throws(() => topLevel(fakeRequest));
+  });
+
+  it("errors when passing options to middlewares that don't accept any", () => {
+    assert.throws(
+      // @ts-expect-error
+      () => topLevel({ xPoweredBy: { setTo: "deprecated option" } }),
+      {
+        message:
+          "X-Powered-By does not take options. Remove the property to silence this warning.",
+      },
+    );
+    assert.throws(
+      // @ts-expect-error
+      () => topLevel({ xDownloadOptions: { option: "foo" } }),
+      {
+        message:
+          "X-Download-Options does not take options. Remove the property to silence this warning.",
+      },
+    );
+    assert.throws(
+      // @ts-expect-error
+      () => topLevel({ originAgentCluster: { option: "foo" } }),
+      {
+        message:
+          "Origin-Agent-Cluster does not take options. Remove the property to silence this warning.",
+      },
+    );
+    assert.throws(
+      // @ts-expect-error
+      () => topLevel({ xContentTypeOptions: { option: "foo" } }),
+      {
+        message:
+          "X-Content-Type-Options does not take options. Remove the property to silence this warning.",
+      },
+    );
+    assert.throws(
+      // @ts-expect-error
+      () => topLevel({ xXssProtection: { setOnOldIe: true } }),
+      {
+        message:
+          "X-XSS-Protection does not take options. Remove the property to silence this warning.",
+      },
+    );
   });
 
   it("allows default middleware to be explicitly enabled (a no-op)", async () => {
@@ -211,58 +247,6 @@ describe("helmet", () => {
         500,
         'Error: Content-Security-Policy received an invalid directive value for "default-src"',
       );
-  });
-
-  describe("warnings", () => {
-    it("logs a warning when passing options to xPoweredBy", (t) => {
-      const warn = mockWarn(t);
-      // @ts-expect-error
-      topLevel({ xPoweredBy: { setTo: "deprecated option" } });
-      assertWarns(
-        warn,
-        "X-Powered-By does not take options. Remove the property to silence this warning.",
-      );
-    });
-
-    it("logs a warning when passing options to xDownloadOptions", (t) => {
-      const warn = mockWarn(t);
-      // @ts-expect-error
-      topLevel({ xDownloadOptions: { option: "foo" } });
-      assertWarns(
-        warn,
-        "X-Download-Options does not take options. Remove the property to silence this warning.",
-      );
-    });
-
-    it("logs a warning when passing options to originAgentCluster", (t) => {
-      const warn = mockWarn(t);
-      // @ts-expect-error
-      topLevel({ originAgentCluster: { option: "foo" } });
-      assertWarns(
-        warn,
-        "Origin-Agent-Cluster does not take options. Remove the property to silence this warning.",
-      );
-    });
-
-    it("logs a warning when passing options to xContentTypeOptions", (t) => {
-      const warn = mockWarn(t);
-      // @ts-expect-error
-      topLevel({ xContentTypeOptions: { option: "foo" } });
-      assertWarns(
-        warn,
-        "X-Content-Type-Options does not take options. Remove the property to silence this warning.",
-      );
-    });
-
-    it("logs a warning when passing options to xXssProtection", (t) => {
-      const warn = mockWarn(t);
-      // @ts-expect-error
-      topLevel({ xXssProtection: { setOnOldIe: true } });
-      assertWarns(
-        warn,
-        "X-XSS-Protection does not take options. Remove the property to silence this warning.",
-      );
-    });
   });
 
   it("exposes standalone middleware", () => {

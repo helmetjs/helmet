@@ -166,11 +166,9 @@ const getMiddlewareFunctionsFromOptions = (
     case false:
       break;
     default:
-      console.warn(
+      throw new Error(
         "Origin-Agent-Cluster does not take options. Remove the property to silence this warning.",
       );
-      result.push(originAgentCluster());
-      break;
   }
 
   switch (options.referrerPolicy) {
@@ -219,11 +217,9 @@ const getMiddlewareFunctionsFromOptions = (
     case false:
       break;
     default:
-      console.warn(
+      throw new Error(
         "X-Content-Type-Options does not take options. Remove the property to silence this warning.",
       );
-      result.push(xContentTypeOptions());
-      break;
   }
 
   if ("xDnsPrefetchControl" in options && "dnsPrefetchControl" in options) {
@@ -259,11 +255,9 @@ const getMiddlewareFunctionsFromOptions = (
     case false:
       break;
     default:
-      console.warn(
+      throw new Error(
         "X-Download-Options does not take options. Remove the property to silence this warning.",
       );
-      result.push(xDownloadOptions());
-      break;
   }
 
   if ("xFrameOptions" in options && "frameguard" in options) {
@@ -323,11 +317,9 @@ const getMiddlewareFunctionsFromOptions = (
     case false:
       break;
     default:
-      console.warn(
+      throw new Error(
         "X-Powered-By does not take options. Remove the property to silence this warning.",
       );
-      result.push(xPoweredBy());
-      break;
   }
 
   if ("xXssProtection" in options && "xssFilter" in options) {
@@ -344,11 +336,9 @@ const getMiddlewareFunctionsFromOptions = (
     case false:
       break;
     default:
-      console.warn(
+      throw new Error(
         "X-XSS-Protection does not take options. Remove the property to silence this warning.",
       );
-      result.push(xXssProtection());
-      break;
   }
 
   return result;
