@@ -382,7 +382,7 @@ describe("helmet", () => {
   });
 
   it("errors with conflicting header options (legacy + new)", () => {
-    /* eslint-disable @typescript-eslint/ban-ts-comment */
+    /* oxlint-disable typescript/ban-ts-comment */
     assert.throws(() =>
       // @ts-expect-error
       topLevel({ strictTransportSecurity: true, hsts: true }),
@@ -426,7 +426,7 @@ describe("helmet", () => {
       // @ts-expect-error
       topLevel({ xXssProtection: true, xssFilter: true }),
     );
-    /* eslint-enable @typescript-eslint/ban-ts-comment */
+    /* oxlint-enable typescript/ban-ts-comment */
   });
 
   it("exposes standalone middleware with legacy aliases", () => {

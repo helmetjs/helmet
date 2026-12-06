@@ -40,6 +40,7 @@ describe("Cross-Origin-Opener-Policy middleware", () => {
       "SAME-ORIGIN",
       123,
       null,
+      // oxlint-disable-next-line no-new-wrappers
       new String("same-origin"),
     ];
     for (const policy of invalidValues) {

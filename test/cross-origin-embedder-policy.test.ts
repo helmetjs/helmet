@@ -38,6 +38,7 @@ describe("Cross-Origin-Embedder-Policy middleware", () => {
       "CREDENTIALLESS",
       123,
       null,
+      // oxlint-disable-next-line no-new-wrappers
       new String("credentialless"),
     ];
     for (const policy of invalidValues) {

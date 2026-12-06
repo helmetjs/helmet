@@ -20,7 +20,7 @@ const pipe = promisify(pipeline);
 // This shaves a few bytes off the built files while still keeping them readable.
 // When testing on 4f550aab7ccf00a6dfe686d57195268b3ef06b1a, it reduces the tarball size by about 100 bytes.
 // This should help installation performance slightly.
-const OXFMT_PREPACK_CRUSH_OPTIONS: oxfmt.FormatOptions = {
+const OXFMT_PREPACK_CRUSH_OPTIONS: oxfmt.FormatConfig = {
   arrowParens: "avoid",
   bracketSameLine: true,
   bracketSpacing: false,
@@ -362,15 +362,15 @@ const postPackCrush = async (originalTarGz: string): Promise<string> => {
   if (savings < 0) {
     console.log("Original tarball was smaller");
     return originalTarGz;
-  } else {
-    const ratio = crushedSize / originalSize;
-    console.log(
-      `Crushed into ${crushedTarGz}. Size: ${crushedSize}. Savings: ${savings} bytes (result is ${Math.round(
-        ratio * 100,
-      )}% the size)`,
-    );
-    return crushedTarGz;
   }
+
+  const ratio = crushedSize / originalSize;
+  console.log(
+    `Crushed into ${crushedTarGz}. Size: ${crushedSize}. Savings: ${savings} bytes (result is ${Math.round(
+      ratio * 100,
+    )}% the size)`,
+  );
+  return crushedTarGz;
 };
 
 const isMain =

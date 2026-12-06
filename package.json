@@ -3,32 +3,30 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test:eslint": "eslint --cache .",
     "test:node": "tsx --test \"test/**/*.test.ts\"",
     "test:oxfmt": "oxfmt --check .",
+    "test:oxlint": "oxlint .",
     "test:typescript": "tsc --noEmit",
     "format": "oxfmt .",
     "build": "tsx ./build/build-package.ts",
     "test": "run-p --aggregate-output test:*"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@rollup/plugin-typescript": "^12.3.1",
     "@types/node": "^26.6.11",
     "@types/node-zopfli": "^2.0.5",
     "@types/supertest": "^7.2.1",
-    "eslint": "^10.16.0",
-    "globals": "^17.15.0",
     "node-zopfli": "^2.1.4",
     "npm-run-all2": "^9.1.0",
     "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
     "rollup": "^4.70.0",
     "rollup-plugin-dts": "^6.5.1",
     "supertest": "^7.3.2",
     "tslib": "^2.9.1",
+    "tsrs": "^7.1.0-rc.1",
     "tsx": "^4.23.15",
-    "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript": "^6.0.3"
   },
   "engines": {
     "node": ">=18.0.0"

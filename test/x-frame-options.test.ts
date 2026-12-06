@@ -63,6 +63,7 @@ describe("X-Frame-Options middleware", () => {
       "ALLOW-FROM",
       123,
       null,
+      // oxlint-disable-next-line no-new-wrappers
       new String("SAMEORIGIN"),
     ]) {
       assert.throws(() => xFrameOptions({ action: action as any }), {

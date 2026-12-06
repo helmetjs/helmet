@@ -1,0 +1,46 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "categories": {
+    "correctness": "error",
+    "pedantic": "error",
+    "nursery": "off"
+  },
+  "env": { "node": true },
+  "ignorePatterns": ["/coverage/"],
+  "options": {
+    "denyWarnings": true,
+    "reportUnusedDisableDirectives": "error",
+    "typeAware": true
+  },
+  "plugins": ["typescript"],
+  "rules": {
+    "typescript/strict-boolean-expressions": "off",
+    "typescript/prefer-readonly-parameter-types": "off",
+    "require-unicode-regexp": "off",
+    "max-lines": "off",
+    "typescript/strict-void-return": "off",
+    "max-lines-per-function": "off"
+  },
+  "overrides": [
+    {
+      "files": ["test/**/*"],
+      "rules": {
+        "typescript/no-explicit-any": "off",
+        "typescript/no-unsafe-assignment": "off",
+        "typescript/no-unsafe-member-access": "off",
+        "typescript/no-floating-promises": "off",
+        "typescript/no-base-to-string": "off",
+        "typescript/no-unsafe-argument": "off"
+      }
+    },
+    {
+      "files": ["test/project-setups/**"],
+      "rules": {
+        "typescript/no-require-imports": "off",
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-member-access": "off",
+        "typescript/no-unsafe-assignment": "off"
+      }
+    }
+  ]
+}

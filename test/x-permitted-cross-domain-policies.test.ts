@@ -38,6 +38,7 @@ describe("X-Permitted-Cross-Domain-Policies middleware", () => {
       "by-ftp-filename",
       123,
       null,
+      // oxlint-disable-next-line no-new-wrappers
       new String("none"),
     ];
     for (const permittedPolicies of invalidValues) {

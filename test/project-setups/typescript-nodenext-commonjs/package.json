@@ -2,6 +2,6 @@
   "private": true,
   "type": "commonjs",
   "scripts": {
-    "helmet:test": "tsx check.ts"
+    "helmet:test": "tsx --tsconfig tsconfig.fixture.json check.ts"
   }
 }
