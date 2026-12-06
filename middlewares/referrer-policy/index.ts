@@ -44,7 +44,8 @@ const getHeaderValueFromOptions = ({
           token,
         )}`,
       );
-    } else if (tokensSeen.has(token)) {
+    }
+    if (tokensSeen.has(token)) {
       throw new Error(
         `Referrer-Policy received a duplicate policy token ${JSON.stringify(
           token,

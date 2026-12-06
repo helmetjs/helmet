@@ -11,13 +11,12 @@ export type StrictTransportSecurityOptions = {
 const parseMaxAge = (value: number = DEFAULT_MAX_AGE): number => {
   if (value >= 0 && Number.isFinite(value)) {
     return Math.floor(value);
-  } else {
-    throw new Error(
-      `Strict-Transport-Security: ${JSON.stringify(
-        value,
-      )} is not a valid value for maxAge. Please choose a positive integer.`,
-    );
   }
+  throw new Error(
+    `Strict-Transport-Security: ${JSON.stringify(
+      value,
+    )} is not a valid value for maxAge. Please choose a positive integer.`,
+  );
 };
 
 const getHeaderValueFromOptions = (

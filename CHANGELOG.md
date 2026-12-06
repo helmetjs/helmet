@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Minor improvements to package file size
+
 ## 8.3.0 - 2026-07-11
 
 ### Changed
