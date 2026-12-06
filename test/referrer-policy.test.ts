@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+
 import referrerPolicy from "../middlewares/referrer-policy";
 import { check } from "./helpers";
 

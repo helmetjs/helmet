@@ -1,4 +1,5 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
+
 import { dashify, errify, isString, throwErrorIfExists } from "./util";
 
 type ContentSecurityPolicyDirectiveValueFunction = (

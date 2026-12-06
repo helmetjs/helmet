@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+
 import xPermittedCrossDomainPolicies from "../middlewares/x-permitted-cross-domain-policies";
 import { check } from "./helpers";
 

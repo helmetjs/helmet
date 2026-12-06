@@ -2,7 +2,9 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { IncomingMessage, ServerResponse, createServer } from "node:http";
 import { describe, it } from "node:test";
+
 import supertest from "supertest";
+
 import contentSecurityPolicy, {
   dangerouslyDisableDefaultSrc,
   getDefaultDirectives,

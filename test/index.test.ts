@@ -1,11 +1,10 @@
 import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { describe, it, type Mock, type TestContext } from "node:test";
+
 import supertest from "supertest";
-import { check } from "./helpers";
 
 import * as helmet from "..";
-
 import contentSecurityPolicy from "../middlewares/content-security-policy";
 import crossOriginEmbedderPolicy from "../middlewares/cross-origin-embedder-policy";
 import crossOriginOpenerPolicy from "../middlewares/cross-origin-opener-policy";
@@ -20,6 +19,7 @@ import xFrameOptions from "../middlewares/x-frame-options";
 import xPermittedCrossDomainPolicies from "../middlewares/x-permitted-cross-domain-policies";
 import xPoweredBy from "../middlewares/x-powered-by";
 import xXssProtection from "../middlewares/x-xss-protection";
+import { check } from "./helpers";
 
 describe("helmet", () => {
   const topLevel = helmet.default;

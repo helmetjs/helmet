@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+
 import xFrameOptions from "../middlewares/x-frame-options";
 import { check } from "./helpers";
 

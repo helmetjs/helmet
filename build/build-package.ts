@@ -1,5 +1,3 @@
-import rollupTypescript from "@rollup/plugin-typescript";
-import zopfli from "node-zopfli";
 import * as fsOriginal from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
@@ -7,9 +5,13 @@ import { pipeline } from "node:stream";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import * as zlib from "node:zlib";
+
+import rollupTypescript from "@rollup/plugin-typescript";
+import zopfli from "node-zopfli";
 import * as oxfmt from "oxfmt";
 import { type RollupBuild, rollup } from "rollup";
 import rollupDts from "rollup-plugin-dts";
+
 import { npm } from "./helpers.js";
 
 const fs = fsOriginal.promises;
