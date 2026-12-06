@@ -166,11 +166,9 @@ const getMiddlewareFunctionsFromOptions = (
     case false:
       break;
     default:
-      console.warn(
+      throw new Error(
         "Origin-Agent-Cluster does not take options. Remove the property to silence this warning.",
       );
-      result.push(originAgentCluster());
-      break;
   }
 
   switch (options.referrerPolicy) {
@@ -210,7 +208,9 @@ const getMiddlewareFunctionsFromOptions = (
     );
   }
   const xContentTypeOptionsOption =
-    options.xContentTypeOptions ?? options.noSniff;
+    "xContentTypeOptions" in options
+      ? options.xContentTypeOptions
+      : options.noSniff;
   switch (xContentTypeOptionsOption) {
     case undefined:
     case true:
@@ -219,11 +219,9 @@ const getMiddlewareFunctionsFromOptions = (
     case false:
       break;
     default:
-      console.warn(
+      throw new Error(
         "X-Content-Type-Options does not take options. Remove the property to silence this warning.",
       );
-      result.push(xContentTypeOptions());
-      break;
   }
 
   if ("xDnsPrefetchControl" in options && "dnsPrefetchControl" in options) {
@@ -250,7 +248,8 @@ const getMiddlewareFunctionsFromOptions = (
       "X-Download-Options option was specified twice. Remove the `ieNoOpen` option to fix this error.",
     );
   }
-  const xDownloadOptionsOption = options.xDownloadOptions ?? options.ieNoOpen;
+  const xDownloadOptionsOption =
+    "xDownloadOptions" in options ? options.xDownloadOptions : options.ieNoOpen;
   switch (xDownloadOptionsOption) {
     case undefined:
     case true:
@@ -259,11 +258,9 @@ const getMiddlewareFunctionsFromOptions = (
     case false:
       break;
     default:
-      console.warn(
+      throw new Error(
         "X-Download-Options does not take options. Remove the property to silence this warning.",
       );
-      result.push(xDownloadOptions());
-      break;
   }
 
   if ("xFrameOptions" in options && "frameguard" in options) {
@@ -314,7 +311,8 @@ const getMiddlewareFunctionsFromOptions = (
       "X-Powered-By option was specified twice. Remove the `hidePoweredBy` option to fix this error.",
     );
   }
-  const xPoweredByOption = options.xPoweredBy ?? options.hidePoweredBy;
+  const xPoweredByOption =
+    "xPoweredBy" in options ? options.xPoweredBy : options.hidePoweredBy;
   switch (xPoweredByOption) {
     case undefined:
     case true:
@@ -323,11 +321,9 @@ const getMiddlewareFunctionsFromOptions = (
     case false:
       break;
     default:
-      console.warn(
+      throw new Error(
         "X-Powered-By does not take options. Remove the property to silence this warning.",
       );
-      result.push(xPoweredBy());
-      break;
   }
 
   if ("xXssProtection" in options && "xssFilter" in options) {
@@ -335,7 +331,8 @@ const getMiddlewareFunctionsFromOptions = (
       "X-XSS-Protection option was specified twice. Remove the `xssFilter` option to fix this error.",
     );
   }
-  const xXssProtectionOption = options.xXssProtection ?? options.xssFilter;
+  const xXssProtectionOption =
+    "xXssProtection" in options ? options.xXssProtection : options.xssFilter;
   switch (xXssProtectionOption) {
     case undefined:
     case true:
@@ -344,11 +341,9 @@ const getMiddlewareFunctionsFromOptions = (
     case false:
       break;
     default:
-      console.warn(
+      throw new Error(
         "X-XSS-Protection does not take options. Remove the property to silence this warning.",
       );
-      result.push(xXssProtection());
-      break;
   }
 
   return result;
