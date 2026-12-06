@@ -42,7 +42,7 @@ describe("Cross-Origin-Resource-Policy middleware", () => {
     for (const policy of invalidValues) {
       assert.throws(
         () => crossOriginResourcePolicy({ policy: policy as any }),
-        { message: /^Cross-Origin-Resource-Policy does not support / },
+        { message: /^Cross-Origin-Resource-Policy does not support /u },
       );
     }
   });

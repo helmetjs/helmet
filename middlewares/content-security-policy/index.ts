@@ -74,7 +74,7 @@ const getDefaultDirectives = (): Record<
 const parseDirectiveName = (rawDirectiveName: string): string => {
   if (
     rawDirectiveName.length === 0 ||
-    !/^[a-z](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$/.test(rawDirectiveName)
+    !/^[a-z](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$/u.test(rawDirectiveName)
   ) {
     throw new Error(
       `Content-Security-Policy received an invalid directive name ${JSON.stringify(
@@ -89,7 +89,7 @@ const getDirectiveValueValidationError = (
   directiveName: string,
   directiveValue: string,
 ): null | Error =>
-  /;|,/.test(directiveValue)
+  /;|,/u.test(directiveValue)
     ? new Error(
         `Content-Security-Policy received an invalid directive value for ${JSON.stringify(
           directiveName,

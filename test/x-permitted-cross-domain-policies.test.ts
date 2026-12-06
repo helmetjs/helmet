@@ -47,7 +47,7 @@ describe("X-Permitted-Cross-Domain-Policies middleware", () => {
           xPermittedCrossDomainPolicies({
             permittedPolicies: permittedPolicies as any,
           }),
-        { message: /^X-Permitted-Cross-Domain-Policies does not support / },
+        { message: /^X-Permitted-Cross-Domain-Policies does not support /u },
       );
     }
   });

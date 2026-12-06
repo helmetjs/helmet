@@ -1,5 +1,5 @@
 export const dashify = (str: string): string =>
-  str.replace(/[A-Z]/g, (capitalLetter) => "-" + capitalLetter.toLowerCase());
+  str.replace(/[A-Z]/gu, (capitalLetter) => "-" + capitalLetter.toLowerCase());
 
 export const errify = (err: unknown): Error =>
   err instanceof Error ? err : new Error(String(err));

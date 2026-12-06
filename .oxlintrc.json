@@ -17,7 +17,6 @@
   "rules": {
     "typescript/strict-boolean-expressions": "off",
     "typescript/prefer-readonly-parameter-types": "off",
-    "require-unicode-regexp": "off",
     "max-lines": "off",
     "typescript/strict-void-return": "off",
     "max-lines-per-function": "off"

@@ -21,7 +21,7 @@ const buildHelmet = async (): Promise<string> => {
   // Unfortunately, we can't import `buildAndPack` directly.
   // Run it and get the last line: the tarball path.
   const { stdout } = await exec("npm run build");
-  const lines = stdout.trim().split(/\r?\n/g);
+  const lines = stdout.trim().split(/\r?\n/gu);
   const result = lines[lines.length - 1]?.trim();
   if (!result) {
     throw new Error("Couldn't parse tarball path from build output");

@@ -45,7 +45,7 @@ describe("Cross-Origin-Embedder-Policy middleware", () => {
       assert.throws(
         () => crossOriginEmbedderPolicy({ policy: policy as any }),
         {
-          message: /^Cross-Origin-Embedder-Policy does not support /,
+          message: /^Cross-Origin-Embedder-Policy does not support /u,
         },
       );
     }

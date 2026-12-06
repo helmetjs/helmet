@@ -45,7 +45,7 @@ describe("Cross-Origin-Opener-Policy middleware", () => {
     ];
     for (const policy of invalidValues) {
       assert.throws(() => crossOriginOpenerPolicy({ policy: policy as any }), {
-        message: /^Cross-Origin-Opener-Policy does not support /,
+        message: /^Cross-Origin-Opener-Policy does not support /u,
       });
     }
   });

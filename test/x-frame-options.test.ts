@@ -67,7 +67,7 @@ describe("X-Frame-Options middleware", () => {
       new String("SAMEORIGIN"),
     ]) {
       assert.throws(() => xFrameOptions({ action: action as any }), {
-        message: /^X-Frame-Options received an invalid action /,
+        message: /^X-Frame-Options received an invalid action /u,
       });
     }
   });

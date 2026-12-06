@@ -400,7 +400,7 @@ describe("Content-Security-Policy middleware", () => {
         },
         {
           message:
-            /^Content-Security-Policy received an invalid directive name "/,
+            /^Content-Security-Policy received an invalid directive name "/u,
         },
       );
     }
@@ -419,7 +419,7 @@ describe("Content-Security-Policy middleware", () => {
       },
       {
         message:
-          /^Content-Security-Policy received a duplicate directive "default-src"$/,
+          /^Content-Security-Policy received a duplicate directive "default-src"$/u,
       },
     );
 
@@ -436,7 +436,7 @@ describe("Content-Security-Policy middleware", () => {
       },
       {
         message:
-          /^Content-Security-Policy received a duplicate directive "script-src"$/,
+          /^Content-Security-Policy received a duplicate directive "script-src"$/u,
       },
     );
   });
@@ -456,7 +456,7 @@ describe("Content-Security-Policy middleware", () => {
         },
         {
           message:
-            /^Content-Security-Policy received an invalid directive value for "something-else"$/,
+            /^Content-Security-Policy received an invalid directive value for "something-else"$/u,
         },
       );
     }
@@ -472,7 +472,7 @@ describe("Content-Security-Policy middleware", () => {
       },
       {
         message:
-          /^Content-Security-Policy received an invalid directive value for "default-src"$/,
+          /^Content-Security-Policy received an invalid directive value for "default-src"$/u,
       },
     );
 
@@ -506,7 +506,7 @@ describe("Content-Security-Policy middleware", () => {
         },
         {
           message:
-            /^Content-Security-Policy received an invalid directive value for "default-src"$/,
+            /^Content-Security-Policy received an invalid directive value for "default-src"$/u,
         },
       );
     }
@@ -552,7 +552,7 @@ describe("Content-Security-Policy middleware", () => {
       },
       {
         message:
-          /^Content-Security-Policy has no directives. Either set some or disable the header$/,
+          /^Content-Security-Policy has no directives. Either set some or disable the header$/u,
       },
     );
     assert.throws(
@@ -561,7 +561,7 @@ describe("Content-Security-Policy middleware", () => {
       },
       {
         message:
-          /^Content-Security-Policy has no directives. Either set some or disable the header$/,
+          /^Content-Security-Policy has no directives. Either set some or disable the header$/u,
       },
     );
     assert.throws(
@@ -575,7 +575,7 @@ describe("Content-Security-Policy middleware", () => {
       },
       {
         message:
-          /^Content-Security-Policy needs a default-src but none was provided. If you really want to disable it, set it to `contentSecurityPolicy.dangerouslyDisableDefaultSrc`.$/,
+          /^Content-Security-Policy needs a default-src but none was provided. If you really want to disable it, set it to `contentSecurityPolicy.dangerouslyDisableDefaultSrc`.$/u,
       },
     );
     assert.throws(
@@ -586,7 +586,7 @@ describe("Content-Security-Policy middleware", () => {
       },
       {
         message:
-          /^Content-Security-Policy needs a default-src but it was set to `null`. If you really want to disable it, set it to `contentSecurityPolicy.dangerouslyDisableDefaultSrc`.$/,
+          /^Content-Security-Policy needs a default-src but it was set to `null`. If you really want to disable it, set it to `contentSecurityPolicy.dangerouslyDisableDefaultSrc`.$/u,
       },
     );
 
@@ -680,7 +680,7 @@ describe("Content-Security-Policy middleware", () => {
       },
       {
         message:
-          /^Content-Security-Policy has no directives. Either set some or disable the header$/,
+          /^Content-Security-Policy has no directives. Either set some or disable the header$/u,
       },
     );
 
@@ -695,7 +695,7 @@ describe("Content-Security-Policy middleware", () => {
       },
       {
         message:
-          /^Content-Security-Policy has no directives. Either set some or disable the header$/,
+          /^Content-Security-Policy has no directives. Either set some or disable the header$/u,
       },
     );
   });
@@ -712,7 +712,7 @@ describe("Content-Security-Policy middleware", () => {
       },
       {
         message:
-          /^Content-Security-Policy: tried to disable "script-src" as if it were default-src; simply omit the key$/,
+          /^Content-Security-Policy: tried to disable "script-src" as if it were default-src; simply omit the key$/u,
       },
     );
   });

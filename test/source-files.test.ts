@@ -47,7 +47,7 @@ const getSourceFiles = async (): Promise<
 
 const getSourceFilePaths = async (): Promise<Array<string>> =>
   (await exec("git ls-files", { cwd: root })).stdout
-    .split(/\r?\n/g)
+    .split(/\r?\n/gu)
     .filter(
       (file) => !EXTNAMES_THAT_DONT_HAVE_TO_BE_ASCII.has(path.extname(file)),
     )
