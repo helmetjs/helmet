@@ -15,31 +15,31 @@
   },
   "plugins": ["typescript"],
   "rules": {
-    "typescript/strict-boolean-expressions": "off",
-    "typescript/prefer-readonly-parameter-types": "off",
     "max-lines": "off",
-    "typescript/strict-void-return": "off",
-    "max-lines-per-function": "off"
+    "max-lines-per-function": "off",
+    "typescript/prefer-readonly-parameter-types": "off",
+    "typescript/strict-boolean-expressions": "off",
+    "typescript/strict-void-return": "off"
   },
   "overrides": [
     {
       "files": ["test/**/*"],
       "rules": {
-        "typescript/no-explicit-any": "off",
-        "typescript/no-unsafe-assignment": "off",
-        "typescript/no-unsafe-member-access": "off",
-        "typescript/no-floating-promises": "off",
         "typescript/no-base-to-string": "off",
-        "typescript/no-unsafe-argument": "off"
+        "typescript/no-explicit-any": "off",
+        "typescript/no-floating-promises": "off",
+        "typescript/no-unsafe-argument": "off",
+        "typescript/no-unsafe-assignment": "off",
+        "typescript/no-unsafe-member-access": "off"
       }
     },
     {
       "files": ["test/project-setups/**"],
       "rules": {
         "typescript/no-require-imports": "off",
+        "typescript/no-unsafe-assignment": "off",
         "typescript/no-unsafe-call": "off",
-        "typescript/no-unsafe-member-access": "off",
-        "typescript/no-unsafe-assignment": "off"
+        "typescript/no-unsafe-member-access": "off"
       }
     }
   ]
