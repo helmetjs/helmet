@@ -11,11 +11,11 @@ const getHeaderValueFromOptions = ({
     typeof action === "string" ? action.toUpperCase() : action;
 
   switch (normalizedAction) {
-    case "SAME-ORIGIN":
-      return "SAMEORIGIN";
     case "DENY":
+      return "DENY";
+    case "SAME-ORIGIN":
     case "SAMEORIGIN":
-      return normalizedAction;
+      return "SAMEORIGIN";
     default:
       throw new Error(
         `X-Frame-Options received an invalid action ${JSON.stringify(action)}`,
