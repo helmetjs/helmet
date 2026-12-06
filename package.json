@@ -1,6 +1,16 @@
 {
-  "private": true,
   "version": "8.3.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:eslint": "eslint --cache .",
+    "test:node": "tsx --test \"test/**/*.test.ts\"",
+    "test:oxfmt": "oxfmt --check .",
+    "test:typescript": "tsc --noEmit",
+    "format": "oxfmt .",
+    "build": "tsx ./build/build-package.ts",
+    "test": "run-p --aggregate-output test:*"
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@rollup/plugin-typescript": "^12.3.1",
@@ -20,16 +30,6 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.74.0"
   },
-  "scripts": {
-    "test:eslint": "eslint --cache .",
-    "test:node": "tsx --test \"test/**/*.test.ts\"",
-    "test:oxfmt": "oxfmt --check .",
-    "test:typescript": "tsc --noEmit",
-    "format": "oxfmt .",
-    "build": "tsx ./build/build-package.ts",
-    "test": "run-p --aggregate-output test:*"
-  },
-  "type": "module",
   "engines": {
     "node": ">=18.0.0"
   },
