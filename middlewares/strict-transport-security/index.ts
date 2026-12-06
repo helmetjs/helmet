@@ -46,19 +46,15 @@ const getHeaderValueFromOptions = (
   return directives.join("; ");
 };
 
-function strictTransportSecurity(
+const strictTransportSecurity = (
   options: Readonly<StrictTransportSecurityOptions> = {},
-) {
+) => {
   const headerValue = getHeaderValueFromOptions(options);
 
-  return function strictTransportSecurityMiddleware(
-    _req: IncomingMessage,
-    res: ServerResponse,
-    next: () => void,
-  ) {
+  return (_req: IncomingMessage, res: ServerResponse, next: () => void) => {
     res.setHeader("Strict-Transport-Security", headerValue);
     next();
   };
-}
+};
 
 export default strictTransportSecurity;

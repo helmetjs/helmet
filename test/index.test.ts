@@ -244,89 +244,29 @@ describe("helmet", () => {
   });
 
   it("exposes standalone middleware", () => {
+    assert.strictEqual(helmet.contentSecurityPolicy, contentSecurityPolicy);
     assert.strictEqual(
-      helmet.contentSecurityPolicy.name,
-      contentSecurityPolicy.name,
+      helmet.crossOriginEmbedderPolicy,
+      crossOriginEmbedderPolicy,
     );
+    assert.strictEqual(helmet.crossOriginOpenerPolicy, crossOriginOpenerPolicy);
     assert.strictEqual(
-      helmet.contentSecurityPolicy.name,
-      "contentSecurityPolicy",
+      helmet.crossOriginResourcePolicy,
+      crossOriginResourcePolicy,
     );
-
+    assert.strictEqual(helmet.originAgentCluster, originAgentCluster);
+    assert.strictEqual(helmet.referrerPolicy, referrerPolicy);
+    assert.strictEqual(helmet.strictTransportSecurity, strictTransportSecurity);
+    assert.strictEqual(helmet.xContentTypeOptions, xContentTypeOptions);
+    assert.strictEqual(helmet.xDnsPrefetchControl, xDnsPrefetchControl);
+    assert.strictEqual(helmet.xDownloadOptions, xDownloadOptions);
+    assert.strictEqual(helmet.xFrameOptions, xFrameOptions);
     assert.strictEqual(
-      helmet.crossOriginEmbedderPolicy.name,
-      crossOriginEmbedderPolicy.name,
+      helmet.xPermittedCrossDomainPolicies,
+      xPermittedCrossDomainPolicies,
     );
-    assert.strictEqual(
-      helmet.crossOriginEmbedderPolicy.name,
-      "crossOriginEmbedderPolicy",
-    );
-
-    assert.strictEqual(
-      helmet.crossOriginOpenerPolicy.name,
-      crossOriginOpenerPolicy.name,
-    );
-    assert.strictEqual(
-      helmet.crossOriginOpenerPolicy.name,
-      "crossOriginOpenerPolicy",
-    );
-
-    assert.strictEqual(
-      helmet.crossOriginResourcePolicy.name,
-      crossOriginResourcePolicy.name,
-    );
-    assert.strictEqual(
-      helmet.crossOriginResourcePolicy.name,
-      "crossOriginResourcePolicy",
-    );
-
-    assert.strictEqual(helmet.originAgentCluster.name, originAgentCluster.name);
-    assert.strictEqual(helmet.originAgentCluster.name, "originAgentCluster");
-
-    assert.strictEqual(helmet.referrerPolicy.name, referrerPolicy.name);
-    assert.strictEqual(helmet.referrerPolicy.name, "referrerPolicy");
-
-    assert.strictEqual(
-      helmet.strictTransportSecurity.name,
-      strictTransportSecurity.name,
-    );
-    assert.strictEqual(
-      helmet.strictTransportSecurity.name,
-      "strictTransportSecurity",
-    );
-
-    assert.strictEqual(
-      helmet.xContentTypeOptions.name,
-      xContentTypeOptions.name,
-    );
-    assert.strictEqual(helmet.xContentTypeOptions.name, "xContentTypeOptions");
-
-    assert.strictEqual(
-      helmet.xDnsPrefetchControl.name,
-      xDnsPrefetchControl.name,
-    );
-    assert.strictEqual(helmet.xDnsPrefetchControl.name, "xDnsPrefetchControl");
-
-    assert.strictEqual(helmet.xDownloadOptions.name, xDownloadOptions.name);
-    assert.strictEqual(helmet.xDownloadOptions.name, "xDownloadOptions");
-
-    assert.strictEqual(helmet.xFrameOptions.name, xFrameOptions.name);
-    assert.strictEqual(helmet.xFrameOptions.name, "xFrameOptions");
-
-    assert.strictEqual(
-      helmet.xPermittedCrossDomainPolicies.name,
-      xPermittedCrossDomainPolicies.name,
-    );
-    assert.strictEqual(
-      helmet.xPermittedCrossDomainPolicies.name,
-      "xPermittedCrossDomainPolicies",
-    );
-
-    assert.strictEqual(helmet.xPoweredBy.name, xPoweredBy.name);
-    assert.strictEqual(helmet.xPoweredBy.name, "xPoweredBy");
-
-    assert.strictEqual(helmet.xXssProtection.name, xXssProtection.name);
-    assert.strictEqual(helmet.xXssProtection.name, "xXssProtection");
+    assert.strictEqual(helmet.xPoweredBy, xPoweredBy);
+    assert.strictEqual(helmet.xXssProtection, xXssProtection);
   });
 
   it("exposes legacy header options", async () => {
@@ -410,19 +350,16 @@ describe("helmet", () => {
   });
 
   it("exposes standalone middleware with legacy aliases", () => {
-    assert.strictEqual(helmet.hsts.name, strictTransportSecurity.name);
+    assert.strictEqual(helmet.hsts, strictTransportSecurity);
+    assert.strictEqual(helmet.dnsPrefetchControl, xDnsPrefetchControl);
+    assert.strictEqual(helmet.ieNoOpen, xDownloadOptions);
+    assert.strictEqual(helmet.frameguard, xFrameOptions);
+    assert.strictEqual(helmet.noSniff, xContentTypeOptions);
+    assert.strictEqual(helmet.hidePoweredBy, xPoweredBy);
     assert.strictEqual(
-      helmet.dnsPrefetchControl.name,
-      xDnsPrefetchControl.name,
+      helmet.permittedCrossDomainPolicies,
+      xPermittedCrossDomainPolicies,
     );
-    assert.strictEqual(helmet.ieNoOpen.name, xDownloadOptions.name);
-    assert.strictEqual(helmet.frameguard.name, xFrameOptions.name);
-    assert.strictEqual(helmet.noSniff.name, xContentTypeOptions.name);
-    assert.strictEqual(helmet.hidePoweredBy.name, xPoweredBy.name);
-    assert.strictEqual(
-      helmet.permittedCrossDomainPolicies.name,
-      xPermittedCrossDomainPolicies.name,
-    );
-    assert.strictEqual(helmet.xssFilter.name, xXssProtection.name);
+    assert.strictEqual(helmet.xssFilter, xXssProtection);
   });
 });

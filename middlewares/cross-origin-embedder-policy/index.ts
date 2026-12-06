@@ -10,9 +10,9 @@ const ALLOWED_POLICIES = new Set([
   "unsafe-none",
 ]);
 
-function crossOriginEmbedderPolicy({
+const crossOriginEmbedderPolicy = ({
   policy = "require-corp",
-}: Readonly<CrossOriginEmbedderPolicyOptions> = {}) {
+}: Readonly<CrossOriginEmbedderPolicyOptions> = {}) => {
   if (!ALLOWED_POLICIES.has(policy)) {
     throw new Error(
       `Cross-Origin-Embedder-Policy does not support the ${JSON.stringify(
@@ -21,14 +21,10 @@ function crossOriginEmbedderPolicy({
     );
   }
 
-  return function crossOriginEmbedderPolicyMiddleware(
-    _req: IncomingMessage,
-    res: ServerResponse,
-    next: () => void,
-  ) {
+  return (_req: IncomingMessage, res: ServerResponse, next: () => void) => {
     res.setHeader("Cross-Origin-Embedder-Policy", policy);
     next();
   };
-}
+};
 
 export default crossOriginEmbedderPolicy;

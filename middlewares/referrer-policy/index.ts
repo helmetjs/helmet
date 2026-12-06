@@ -58,17 +58,13 @@ const getHeaderValueFromOptions = ({
   return tokens.join(",");
 };
 
-function referrerPolicy(options: Readonly<ReferrerPolicyOptions> = {}) {
+const referrerPolicy = (options: Readonly<ReferrerPolicyOptions> = {}) => {
   const headerValue = getHeaderValueFromOptions(options);
 
-  return function referrerPolicyMiddleware(
-    _req: IncomingMessage,
-    res: ServerResponse,
-    next: () => void,
-  ) {
+  return (_req: IncomingMessage, res: ServerResponse, next: () => void) => {
     res.setHeader("Referrer-Policy", headerValue);
     next();
   };
-}
+};
 
 export default referrerPolicy;

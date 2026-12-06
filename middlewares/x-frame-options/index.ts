@@ -23,17 +23,13 @@ const getHeaderValueFromOptions = ({
   }
 };
 
-function xFrameOptions(options: Readonly<XFrameOptionsOptions> = {}) {
+const xFrameOptions = (options: Readonly<XFrameOptionsOptions> = {}) => {
   const headerValue = getHeaderValueFromOptions(options);
 
-  return function xFrameOptionsMiddleware(
-    _req: IncomingMessage,
-    res: ServerResponse,
-    next: () => void,
-  ) {
+  return (_req: IncomingMessage, res: ServerResponse, next: () => void) => {
     res.setHeader("X-Frame-Options", headerValue);
     next();
   };
-}
+};
 
 export default xFrameOptions;

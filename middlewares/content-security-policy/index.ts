@@ -270,46 +270,45 @@ const getHeaderValue = (
   return result.join(";");
 };
 
-const contentSecurityPolicy: ContentSecurityPolicy =
-  function contentSecurityPolicy(
-    options: Readonly<ContentSecurityPolicyOptions> = {},
-  ): (
-    req: IncomingMessage,
-    res: ServerResponse,
-    next: (err?: Error) => void,
-  ) => void {
-    const headerName = options.reportOnly
-      ? "Content-Security-Policy-Report-Only"
-      : "Content-Security-Policy";
+const contentSecurityPolicy: ContentSecurityPolicy = (
+  options: Readonly<ContentSecurityPolicyOptions> = {},
+): ((
+  req: IncomingMessage,
+  res: ServerResponse,
+  next: (err?: Error) => void,
+) => void) => {
+  const headerName = options.reportOnly
+    ? "Content-Security-Policy-Report-Only"
+    : "Content-Security-Policy";
 
-    const parsedDirectives = parseDirectives(options);
+  const parsedDirectives = parseDirectives(options);
 
-    // A special case for performance.
-    if (typeof parsedDirectives === "string") {
-      return function contentSecurityPolicyMiddleware(
-        _req: IncomingMessage,
-        res: ServerResponse,
-        next: (error?: Error) => void,
-      ) {
-        res.setHeader(headerName, parsedDirectives);
-        next();
-      };
-    }
-
-    return function contentSecurityPolicyMiddleware(
-      req: IncomingMessage,
+  // A special case for performance.
+  if (typeof parsedDirectives === "string") {
+    return (
+      _req: IncomingMessage,
       res: ServerResponse,
       next: (error?: Error) => void,
-    ) {
-      const result = getHeaderValue(req, res, parsedDirectives);
-      if (result instanceof Error) {
-        next(result);
-      } else {
-        res.setHeader(headerName, result);
-        next();
-      }
+    ) => {
+      res.setHeader(headerName, parsedDirectives);
+      next();
     };
+  }
+
+  return (
+    req: IncomingMessage,
+    res: ServerResponse,
+    next: (error?: Error) => void,
+  ) => {
+    const result = getHeaderValue(req, res, parsedDirectives);
+    if (result instanceof Error) {
+      next(result);
+    } else {
+      res.setHeader(headerName, result);
+      next();
+    }
   };
+};
 contentSecurityPolicy.getDefaultDirectives = getDefaultDirectives;
 contentSecurityPolicy.dangerouslyDisableDefaultSrc =
   dangerouslyDisableDefaultSrc;
