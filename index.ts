@@ -359,11 +359,11 @@ const helmet: Helmet = Object.assign(
 
     const middlewareFunctions = getMiddlewareFunctionsFromOptions(options);
 
-    return function helmetMiddleware(
+    return (
       req: IncomingMessage,
       res: ServerResponse,
       next: (err?: unknown) => void,
-    ): void {
+    ): void => {
       let middlewareIndex = 0;
 
       const internalNext = (err?: unknown): void => {
