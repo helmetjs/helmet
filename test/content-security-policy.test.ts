@@ -752,7 +752,8 @@ describe("getDefaultDirectives", () => {
   it("returns a new copy each time", () => {
     const one = getDefaultDirectives();
     one["worker-src"] = ["ignored.example"];
-    (one["img-src"] as Array<string>).push("ignored.example");
+    assert(Array.isArray(one["img-src"]));
+    one["img-src"].push("ignored.example");
 
     const two = getDefaultDirectives();
     assert(!("worker-src" in two));
