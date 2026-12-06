@@ -11,7 +11,7 @@
     "globals": "^17.15.0",
     "node-zopfli": "^2.1.4",
     "npm-run-all2": "^9.1.0",
-    "prettier": "^3.10.2",
+    "oxfmt": "^0.81.0",
     "rollup": "^4.70.0",
     "rollup-plugin-dts": "^6.5.1",
     "supertest": "^7.3.2",
@@ -23,9 +23,9 @@
   "scripts": {
     "test:eslint": "eslint --cache .",
     "test:node": "tsx --test \"test/**/*.test.ts\"",
-    "test:prettier": "prettier --check .",
+    "test:oxfmt": "oxfmt --check .",
     "test:typescript": "tsc --noEmit",
-    "format": "prettier --write .",
+    "format": "oxfmt .",
     "build": "tsx ./build/build-package.ts",
     "test": "run-p --aggregate-output test:*"
   },

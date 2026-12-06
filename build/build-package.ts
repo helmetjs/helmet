@@ -7,7 +7,7 @@ import { pipeline } from "node:stream";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import * as zlib from "node:zlib";
-import prettier from "prettier";
+import * as oxfmt from "oxfmt";
 import { type RollupBuild, rollup } from "rollup";
 import rollupDts from "rollup-plugin-dts";
 import { npm } from "./helpers.js";
@@ -18,14 +18,27 @@ const pipe = promisify(pipeline);
 // This shaves a few bytes off the built files while still keeping them readable.
 // When testing on 4f550aab7ccf00a6dfe686d57195268b3ef06b1a, it reduces the tarball size by about 100 bytes.
 // This should help installation performance slightly.
-const PRETTIER_PREPACK_CRUSH_OPTIONS: prettier.Options = {
-  printWidth: 2000,
+const OXFMT_PREPACK_CRUSH_OPTIONS: oxfmt.FormatOptions = {
+  arrowParens: "avoid",
+  bracketSameLine: true,
+  bracketSpacing: false,
+  objectWrap: "collapse",
+  printWidth: 320,
+  proseWrap: "preserve",
+  semi: false,
+  sortPackageJson: false,
   trailingComma: "none",
   useTabs: true,
-  arrowParens: "avoid",
-  bracketSpacing: false,
-  semi: false,
 };
+const EXTENSIONS_TO_PREPACK_CRUSH = new Set([
+  ".cjs",
+  ".cts",
+  ".js",
+  ".json",
+  ".mjs",
+  ".mts",
+  ".ts",
+]);
 
 const rootDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const testFiles = path.join(rootDir, "test", "**");
@@ -290,25 +303,25 @@ const copyStaticFiles = async ({
 const prePackCrush = async (distDir: string): Promise<void> => {
   const files = (await fs.readdir(distDir))
     .map((file) => path.join(distDir, file))
-    .filter((file) => path.extname(file) !== ".md");
+    .filter((file) => EXTENSIONS_TO_PREPACK_CRUSH.has(path.extname(file)));
 
   await Promise.all(
     files.map(async (file) => {
-      const prettierInfo = await prettier.getFileInfo(file);
-      if (!prettierInfo.inferredParser) {
-        return;
-      }
-
       console.log(`Crushing ${file}...`);
 
       const oldContents = await fs.readFile(file, { encoding: "utf8" });
 
-      const newContents = await prettier.format(oldContents, {
-        filepath: file,
-        ...PRETTIER_PREPACK_CRUSH_OPTIONS,
-      });
+      const { code, errors } = await oxfmt.format(
+        file,
+        oldContents,
+        OXFMT_PREPACK_CRUSH_OPTIONS,
+      );
+      const [error] = errors;
+      if (error) {
+        throw new Error(`Could not format ${file}: ${error.message}`);
+      }
 
-      await fs.writeFile(file, newContents, { encoding: "utf8" });
+      await fs.writeFile(file, code, { encoding: "utf8" });
 
       console.log(`Crushed ${file}.`);
     }),

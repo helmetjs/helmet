@@ -408,7 +408,7 @@ describe("helmet", () => {
       topLevel({ xFrameOptions: true, frameguard: true }),
     );
 
-    // Prettier pushes this to two lines, so the `@ts-expect-error` isn't like the others.
+    // Oxfmt pushes this to two lines, so the `@ts-expect-error` isn't like the others.
     assert.throws(() =>
       topLevel({
         xPermittedCrossDomainPolicies: true,

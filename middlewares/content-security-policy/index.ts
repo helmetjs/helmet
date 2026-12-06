@@ -7,7 +7,8 @@ type ContentSecurityPolicyDirectiveValueFunction = (
 ) => string;
 
 type ContentSecurityPolicyDirectiveValue =
-  string | ContentSecurityPolicyDirectiveValueFunction;
+  | string
+  | ContentSecurityPolicyDirectiveValueFunction;
 
 type ContentSecurityPolicyDirectives = Record<
   string,
