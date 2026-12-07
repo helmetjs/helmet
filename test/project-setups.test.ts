@@ -1,13 +1,10 @@
-import * as childProcess from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
 
+import { buildAndPack } from "../build/build-package.js";
 import { npm } from "../build/helpers.js";
-
-const exec = promisify(childProcess.exec);
 
 const projectSetupsFolder = fileURLToPath(
   new URL("./project-setups", import.meta.url),
@@ -17,19 +14,7 @@ const projectSetups = fs
   .filter((dirent) => dirent.isDirectory())
   .map((dirent) => dirent.name);
 
-const buildHelmet = async (): Promise<string> => {
-  // Unfortunately, we can't import `buildAndPack` directly.
-  // Run it and get the last line: the tarball path.
-  const { stdout } = await exec("npm run build");
-  const lines = stdout.trim().split(/\r?\n/gu);
-  const result = lines[lines.length - 1]?.trim();
-  if (!result) {
-    throw new Error("Couldn't parse tarball path from build output");
-  }
-  return result;
-};
-
-const helmetTarball = await buildHelmet();
+const helmetTarball = await buildAndPack();
 
 for (const projectSetupName of projectSetups) {
   test(`${projectSetupName} project setup`, { timeout: 60_000 }, async () => {
