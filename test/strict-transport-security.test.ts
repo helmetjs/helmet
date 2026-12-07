@@ -96,6 +96,22 @@ describe("Strict-Transport-Security middleware", () => {
     assert.throws(() => strictTransportSecurity({ includeSubdomains: false }));
   });
 
+  it("throws an error for max-ages that stringify in exponential notation", async () => {
+    await check(
+      strictTransportSecurity({ maxAge: 999_999_999_999_999_900_000 }),
+      {
+        "strict-transport-security":
+          "max-age=999999999999999900000; includeSubDomains",
+      },
+    );
+
+    for (const maxAge of [1e21, Number.MAX_VALUE]) {
+      assert.throws(() => strictTransportSecurity({ maxAge }), {
+        message: "Strict-Transport-Security can't handle a max-age that large",
+      });
+    }
+  });
+
   it("ignores `maxage` and `includeSubdomains` that are only inherited", async () => {
     const options = Object.create({
       maxage: 1234,

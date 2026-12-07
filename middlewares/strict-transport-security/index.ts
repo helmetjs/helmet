@@ -9,14 +9,24 @@ export type StrictTransportSecurityOptions = {
 };
 
 const parseMaxAge = (value: number = DEFAULT_MAX_AGE): number => {
-  if (value >= 0 && Number.isFinite(value)) {
-    return Math.floor(value);
+  if (value < 0 || !Number.isFinite(value)) {
+    throw new Error(
+      `Strict-Transport-Security: ${JSON.stringify(
+        value,
+      )} is not a valid value for maxAge. Please choose a positive integer.`,
+    );
   }
-  throw new Error(
-    `Strict-Transport-Security: ${JSON.stringify(
-      value,
-    )} is not a valid value for maxAge. Please choose a positive integer.`,
-  );
+
+  const result = Math.floor(value);
+
+  const isMaxAgeTooBigToStringify = result >= 1e21;
+  if (isMaxAgeTooBigToStringify) {
+    throw new Error(
+      "Strict-Transport-Security can't handle a max-age that large",
+    );
+  }
+
+  return result;
 };
 
 const getHeaderValueFromOptions = (
