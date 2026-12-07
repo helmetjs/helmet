@@ -10,6 +10,7 @@
 ### Removed
 
 - **Breaking:** Node 22+ is now required
+- **Breaking:** `Referrer-Policy`: the empty string is no longer a valid policy
 
 ## Unreleased
 

@@ -10,6 +10,7 @@
 ### Removed
 
 - **Breaking:** Node 22+ is now required
+- **Breaking:** the empty string is no longer a valid policy
 
 ## 2.0.0 - Unreleased
 
