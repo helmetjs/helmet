@@ -8,8 +8,7 @@ type ReferrerPolicyToken =
   | "strict-origin"
   | "origin-when-cross-origin"
   | "strict-origin-when-cross-origin"
-  | "unsafe-url"
-  | "";
+  | "unsafe-url";
 
 export type ReferrerPolicyOptions = {
   policy?: ReferrerPolicyToken | ReferrerPolicyToken[];
@@ -24,7 +23,6 @@ const ALLOWED_TOKENS = new Set<ReferrerPolicyToken>([
   "origin-when-cross-origin",
   "strict-origin-when-cross-origin",
   "unsafe-url",
-  "",
 ]);
 
 const getHeaderValueFromOptions = ({

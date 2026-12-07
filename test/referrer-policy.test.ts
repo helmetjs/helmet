@@ -29,7 +29,6 @@ describe("Referrer-Policy middleware", () => {
     "origin-when-cross-origin",
     "strict-origin-when-cross-origin",
     "unsafe-url",
-    "",
   ] as const) {
     it(`can set the header to "${policy}" by specifying it as a string`, async () => {
       await check(referrerPolicy({ policy }), {
@@ -51,10 +50,21 @@ describe("Referrer-Policy middleware", () => {
   });
 
   it("fails with a bad policy", () => {
-    const invalidValues = ["foo", "sameorigin", "ORIGIN", 123, false, null, {}];
-    for (const policy of invalidValues) {
+    const invalidValues = [
+      "",
+      "foo",
+      "sameorigin",
+      "ORIGIN",
+      123,
+      false,
+      null,
+      {},
+    ];
+    for (const invalidValue of invalidValues) {
       // @ts-expect-error
-      assert.throws(() => referrerPolicy({ policy }));
+      assert.throws(() => referrerPolicy({ policy: invalidValue }));
+      // @ts-expect-error
+      assert.throws(() => referrerPolicy({ policy: ["origin", invalidValue] }));
     }
   });
 
