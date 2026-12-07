@@ -7,8 +7,5 @@
   ],
   "description": "Content Security Policy middleware",
   "version": "4.1.0",
-  "keywords": ["express", "security", "content-security-policy", "csp", "xss"],
-  "engines": {
-    "node": ">=18.0.0"
-  }
+  "keywords": ["express", "security", "content-security-policy", "csp", "xss"]
 }
