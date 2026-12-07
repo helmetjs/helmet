@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **Breaking:** `Strict-Transport-Security`: `max-age` value must be fewer than ~100 years
+
 ## 3.0.0 - 2026-11-23
 
 ### Added
