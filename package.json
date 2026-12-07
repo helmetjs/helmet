@@ -29,7 +29,7 @@
     "typescript": "^6.0.3"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=22.0.0"
   },
   "allowScripts": {
     "esbuild@0.28.1": true,

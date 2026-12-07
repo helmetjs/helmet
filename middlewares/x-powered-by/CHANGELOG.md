@@ -5,7 +5,7 @@
 ### Removed
 
 - Removed `setTo` option. See [this article](https://github.com/helmetjs/helmet/wiki/How-to-set-a-custom-X%E2%80%93Powered%E2%80%93By-header) to see how to replicate the removed behavior. See [#224](https://github.com/helmetjs/helmet/issues/224).
-- Dropped support for old Node versions. Node 10+ is now required
+- **Breaking:** Node 22+ is now required
 
 ## 1.1.0 - 2019-05-26
 

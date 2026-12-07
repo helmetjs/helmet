@@ -8,8 +8,5 @@
     "hsts",
     "strict-transport-security",
     "https"
-  ],
-  "engines": {
-    "node": ">=22.0.0"
-  }
+  ]
 }
