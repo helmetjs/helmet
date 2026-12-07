@@ -96,19 +96,15 @@ describe("Strict-Transport-Security middleware", () => {
     assert.throws(() => strictTransportSecurity({ includeSubdomains: false }));
   });
 
-  it("throws an error for max-ages that stringify in exponential notation", async () => {
-    await check(
-      strictTransportSecurity({ maxAge: 999_999_999_999_999_900_000 }),
-      {
-        "strict-transport-security":
-          "max-age=999999999999999900000; includeSubDomains",
-      },
-    );
+  it("throws an error for max-ages longer than 36500 days", async () => {
+    const max = 24 * 60 * 60 * 36500;
 
-    for (const maxAge of [1e21, Number.MAX_VALUE]) {
-      assert.throws(() => strictTransportSecurity({ maxAge }), {
-        message: "Strict-Transport-Security can't handle a max-age that large",
-      });
+    await check(strictTransportSecurity({ maxAge: max }), {
+      "strict-transport-security": "max-age=3153600000; includeSubDomains",
+    });
+
+    for (const maxAge of [max + 1, max + 0.1, Number.MAX_SAFE_INTEGER]) {
+      assert.throws(() => strictTransportSecurity({ maxAge }));
     }
   });
 

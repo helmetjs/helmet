@@ -1,6 +1,8 @@
 import type { IncomingMessage, ServerResponse } from "node:http";
 
-const DEFAULT_MAX_AGE = 365 * 24 * 60 * 60;
+const DAY = 24 * 60 * 60;
+const DEFAULT_MAX_AGE = 365 * DAY;
+const MAX_MAX_AGE = 36500 * DAY;
 
 export type StrictTransportSecurityOptions = {
   maxAge?: number;
@@ -9,24 +11,14 @@ export type StrictTransportSecurityOptions = {
 };
 
 const parseMaxAge = (value: number = DEFAULT_MAX_AGE): number => {
-  if (value < 0 || !Number.isFinite(value)) {
+  if (value < 0 || value > MAX_MAX_AGE || !Number.isFinite(value)) {
     throw new Error(
       `Strict-Transport-Security: ${JSON.stringify(
         value,
-      )} is not a valid value for maxAge. Please choose a positive integer.`,
+      )} is not a valid value for maxAge. Choose a positive integer shorter than 36,500 days, in seconds.`,
     );
   }
-
-  const result = Math.floor(value);
-
-  const isMaxAgeTooBigToStringify = result >= 1e21;
-  if (isMaxAgeTooBigToStringify) {
-    throw new Error(
-      "Strict-Transport-Security can't handle a max-age that large",
-    );
-  }
-
-  return result;
+  return Math.floor(value);
 };
 
 const getHeaderValueFromOptions = (
