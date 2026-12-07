@@ -13,13 +13,26 @@
     "reportUnusedDisableDirectives": "error",
     "typeAware": true
   },
-  "plugins": ["typescript"],
+  "plugins": [
+    "eslint",
+    "import",
+    "node",
+    "oxc",
+    "promise",
+    "typescript",
+    "unicorn"
+  ],
   "rules": {
+    "import/max-dependencies": "off",
     "max-lines": "off",
     "max-lines-per-function": "off",
     "typescript/prefer-readonly-parameter-types": "off",
     "typescript/strict-boolean-expressions": "off",
-    "typescript/strict-void-return": "off"
+    "typescript/strict-void-return": "off",
+    "unicorn/consistent-assert": "off",
+    "unicorn/explicit-length-check": "off",
+    "unicorn/prefer-at": "off",
+    "unicorn/prefer-code-point": "off"
   },
   "overrides": [
     {
@@ -45,7 +58,7 @@
       "files": ["test/project-setups/**"],
       "rules": {
         "typescript/no-require-imports": "off",
-        "typescript/no-unsafe-call": "off",
+        "typescript/no-unsafe-call": "off"
       }
     }
   ]

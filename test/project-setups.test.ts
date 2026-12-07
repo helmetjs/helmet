@@ -29,7 +29,7 @@ const buildHelmet = async (): Promise<string> => {
   return result;
 };
 
-const helmetTarballPromise = buildHelmet();
+const helmetTarball = await buildHelmet();
 
 for (const projectSetupName of projectSetups) {
   test(`${projectSetupName} project setup`, { timeout: 60_000 }, async () => {
@@ -38,12 +38,9 @@ for (const projectSetupName of projectSetups) {
 
     await fs.promises.rm(nodeModulesFolder, { recursive: true, force: true });
 
-    await npm(
-      ["install", "--no-save", "--no-audit", await helmetTarballPromise],
-      {
-        cwd: projectFolder,
-      },
-    );
+    await npm(["install", "--no-save", "--no-audit", helmetTarball], {
+      cwd: projectFolder,
+    });
 
     await npm(["run", "helmet:test"], { cwd: projectFolder });
   });

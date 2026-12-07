@@ -2,7 +2,6 @@ import * as childProcess from "node:child_process";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import { describe, it } from "node:test";
-import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 
 const EXTNAMES_THAT_DONT_HAVE_TO_BE_ASCII: ReadonlySet<string> = new Set([
@@ -14,8 +13,7 @@ const TILDE = "~".charCodeAt(0);
 
 const exec = promisify(childProcess.exec);
 
-const filename = fileURLToPath(import.meta.url);
-const root = path.resolve(path.dirname(filename), "..");
+const root = path.resolve(import.meta.dirname, "..");
 
 describe("source files", () => {
   it('only has "normal" ASCII characters in the source files', async () => {

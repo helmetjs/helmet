@@ -35,6 +35,8 @@ const main = async () => {
   await testMiddleware();
 };
 
+// CommonJS doesn't support top-level await.
+// oxlint-disable-next-line unicorn/prefer-top-level-await
 main().catch((err) => {
   console.error(err);
   process.exit(1);

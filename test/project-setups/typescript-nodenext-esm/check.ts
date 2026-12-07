@@ -49,13 +49,6 @@ const testAttachedMiddleware = async () => {
     .expect("x-frame-options", "SAMEORIGIN");
 };
 
-const main = async () => {
-  await testTopLevel();
-  await testImportedMiddleware();
-  await testAttachedMiddleware();
-};
-
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+await testTopLevel();
+await testImportedMiddleware();
+await testAttachedMiddleware();

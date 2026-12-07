@@ -117,7 +117,9 @@ const stringifyDirectiveValue = (
   directiveValue: Iterable<ContentSecurityPolicyDirectiveValue>,
 ): null | string => {
   if (Array.isArray(directiveValue)) {
-    return directiveValue.every(isString) ? directiveValue.join(" ") : null;
+    return directiveValue.every((v) => isString(v))
+      ? directiveValue.join(" ")
+      : null;
   }
   if (directiveValue instanceof Set) {
     return stringifyDirectiveValue(Array.from(directiveValue));

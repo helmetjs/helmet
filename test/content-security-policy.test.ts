@@ -371,7 +371,7 @@ describe("Content-Security-Policy middleware", () => {
     const invalidNames = [
       "",
       ";",
-      "\u00e1",
+      "\u00E1",
       "default src",
       " default-src",
       "default-src ",
@@ -379,7 +379,7 @@ describe("Content-Security-Policy middleware", () => {
       "default,src",
       "default!src",
       "default_src",
-      "def\u00e1ult-src",
+      "def\u00E1ult-src",
       "default_src",
       "DefaultSrc",
       "Default-Src",

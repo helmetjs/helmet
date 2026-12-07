@@ -36,7 +36,7 @@ describe("Cross-Origin-Resource-Policy middleware", () => {
       "CROSS-ORIGIN",
       123,
       null,
-      // oxlint-disable-next-line no-new-wrappers
+      // oxlint-disable-next-line no-new-wrappers unicorn/new-for-builtins
       new String("none"),
     ];
     for (const policy of invalidValues) {

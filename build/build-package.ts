@@ -2,7 +2,6 @@ import * as fsOriginal from "node:fs";
 import * as os from "node:os";
 import * as path from "node:path";
 import { pipeline } from "node:stream";
-import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
 import * as zlib from "node:zlib";
 
@@ -42,7 +41,7 @@ const EXTENSIONS_TO_PREPACK_CRUSH = new Set([
   ".ts",
 ]);
 
-const rootDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
+const rootDir = path.join(import.meta.dirname, "..");
 const testFiles = path.join(rootDir, "test", "**");
 
 /**
@@ -373,21 +372,14 @@ const postPackCrush = async (originalTarGz: string): Promise<string> => {
   return crushedTarGz;
 };
 
-const isMain =
-  import.meta.url.startsWith("file:") &&
-  process.argv[1] === fileURLToPath(import.meta.url);
+const isMain = process.argv[1] === import.meta.filename;
 if (isMain) {
   if (process.argv.length > 3) {
     throw new Error("Too many arguments");
   }
 
   const middlewareToBuild = process.argv[2];
-  buildAndPack(middlewareToBuild)
-    .then((finalTarballPath) => {
-      console.log(finalTarballPath);
-    })
-    .catch((err) => {
-      console.error(err);
-      process.exit(1);
-    });
+
+  const finalTarballPath = await buildAndPack(middlewareToBuild);
+  console.log(finalTarballPath);
 }
