@@ -4,7 +4,8 @@
     "correctness": "error",
     "nursery": "off",
     "pedantic": "error",
-    "perf": "error"
+    "perf": "error",
+    "restriction": "error"
   },
   "env": { "node": true },
   "ignorePatterns": ["/coverage/"],
@@ -23,21 +24,40 @@
     "unicorn"
   ],
   "rules": {
+    "complexity": "off",
     "import/max-dependencies": "off",
+    "import/no-default-export": "off",
     "max-lines": "off",
     "max-lines-per-function": "off",
+    "no-console": "off",
+    "no-empty-function": "off",
+    "no-undefined": "off",
+    "oxc/no-async-await": "off",
+    "oxc/no-optional-chaining": "off",
+    "oxc/no-rest-spread-properties": "off",
     "typescript/prefer-readonly-parameter-types": "off",
+    "typescript/promise-function-async": "off",
     "typescript/strict-boolean-expressions": "off",
     "typescript/strict-void-return": "off",
     "unicorn/consistent-assert": "off",
     "unicorn/explicit-length-check": "off",
+    "unicorn/import-style": "off",
     "unicorn/prefer-at": "off",
     "unicorn/prefer-code-point": "off"
   },
   "overrides": [
     {
+      "files": ["build/**/*"],
+      "rules": {
+        "node/no-top-level-await": "off",
+        "unicorn/no-process-exit": "off"
+      }
+    },
+    {
       "files": ["test/**/*"],
       "rules": {
+        "import/no-relative-parent-imports": "off",
+        "node/no-top-level-await": "off",
         "typescript/ban-ts-comment": [
           "error",
           {
@@ -47,6 +67,7 @@
             "ts-check": true
           }
         ],
+        "typescript/explicit-function-return-type": "off",
         "typescript/no-base-to-string": "off",
         "typescript/no-floating-promises": "off",
         "typescript/no-unsafe-argument": "off",
@@ -57,8 +78,13 @@
     {
       "files": ["test/project-setups/**"],
       "rules": {
+        "import/no-commonjs": "off",
+        "import/unambiguous": "off",
         "typescript/no-require-imports": "off",
-        "typescript/no-unsafe-call": "off"
+        "typescript/no-unsafe-call": "off",
+        "typescript/no-var-requires": "off",
+        "unicorn/no-process-exit": "off",
+        "unicorn/prefer-module": "off"
       }
     }
   ]

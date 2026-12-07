@@ -25,7 +25,7 @@ function crossOriginEmbedderPolicy({
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
-  ) {
+  ): void {
     res.setHeader("Cross-Origin-Embedder-Policy", policy);
     next();
   };

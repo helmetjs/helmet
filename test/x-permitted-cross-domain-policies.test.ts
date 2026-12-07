@@ -21,15 +21,18 @@ describe("X-Permitted-Cross-Domain-Policies middleware", () => {
     );
   });
 
-  (["none", "master-only", "by-content-type", "all"] as const).forEach(
-    (permittedPolicies) => {
-      it(`sets "X-Permitted-Cross-Domain-Policies: ${permittedPolicies}" when told to`, async () => {
-        await check(xPermittedCrossDomainPolicies({ permittedPolicies }), {
-          "x-permitted-cross-domain-policies": permittedPolicies,
-        });
+  for (const permittedPolicies of [
+    "none",
+    "master-only",
+    "by-content-type",
+    "all",
+  ] as const) {
+    it(`sets "X-Permitted-Cross-Domain-Policies: ${permittedPolicies}" when told to`, async () => {
+      await check(xPermittedCrossDomainPolicies({ permittedPolicies }), {
+        "x-permitted-cross-domain-policies": permittedPolicies,
       });
-    },
-  );
+    });
+  }
 
   it("throws when setting the policy to an invalid value", () => {
     const invalidValues = [

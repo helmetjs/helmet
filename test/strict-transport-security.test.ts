@@ -70,7 +70,7 @@ describe("Strict-Transport-Security middleware", () => {
     assert.throws(() => strictTransportSecurity({ maxAge: -0.1 }));
     assert.throws(() => strictTransportSecurity({ maxAge: Infinity }));
     assert.throws(() => strictTransportSecurity({ maxAge: -Infinity }));
-    assert.throws(() => strictTransportSecurity({ maxAge: NaN }));
+    assert.throws(() => strictTransportSecurity({ maxAge: Number.NaN }));
 
     // @ts-expect-error
     assert.throws(() => strictTransportSecurity({ maxAge: "123" }));

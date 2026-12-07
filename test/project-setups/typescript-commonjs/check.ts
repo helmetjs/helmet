@@ -57,7 +57,7 @@ const main = async () => {
 
 // CommonJS doesn't support top-level await.
 // oxlint-disable-next-line unicorn/prefer-top-level-await
-main().catch((err) => {
+main().catch((err: unknown) => {
   console.error(err);
   process.exit(1);
 });

@@ -26,7 +26,7 @@ function xPermittedCrossDomainPolicies({
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
-  ) {
+  ): void {
     res.setHeader("X-Permitted-Cross-Domain-Policies", permittedPolicies);
     next();
   };

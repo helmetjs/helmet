@@ -5,7 +5,7 @@ function xPoweredBy() {
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
-  ) {
+  ): void {
     res.removeHeader("X-Powered-By");
     next();
   };

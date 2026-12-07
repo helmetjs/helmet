@@ -55,7 +55,7 @@ function strictTransportSecurity(
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
-  ) {
+  ): void {
     res.setHeader("Strict-Transport-Security", headerValue);
     next();
   };

@@ -30,7 +30,7 @@ function crossOriginOpenerPolicy({
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
-  ) {
+  ): void {
     res.setHeader("Cross-Origin-Opener-Policy", policy);
     next();
   };

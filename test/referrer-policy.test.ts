@@ -20,19 +20,17 @@ describe("Referrer-Policy middleware", () => {
     });
   });
 
-  (
-    [
-      "no-referrer",
-      "no-referrer-when-downgrade",
-      "same-origin",
-      "origin",
-      "strict-origin",
-      "origin-when-cross-origin",
-      "strict-origin-when-cross-origin",
-      "unsafe-url",
-      "",
-    ] as const
-  ).forEach((policy) => {
+  for (const policy of [
+    "no-referrer",
+    "no-referrer-when-downgrade",
+    "same-origin",
+    "origin",
+    "strict-origin",
+    "origin-when-cross-origin",
+    "strict-origin-when-cross-origin",
+    "unsafe-url",
+    "",
+  ] as const) {
     it(`can set the header to "${policy}" by specifying it as a string`, async () => {
       await check(referrerPolicy({ policy }), {
         "referrer-policy": policy,
@@ -44,7 +42,7 @@ describe("Referrer-Policy middleware", () => {
         "referrer-policy": policy,
       });
     });
-  });
+  }
 
   it("can set an array with multiple values", async () => {
     await check(referrerPolicy({ policy: ["origin", "unsafe-url"] }), {

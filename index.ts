@@ -371,7 +371,7 @@ const helmet: Helmet = Object.assign(
     ): void {
       let middlewareIndex = 0;
 
-      const internalNext = (err?: unknown) => {
+      const internalNext = (err?: unknown): void => {
         if (err) {
           next(err);
           return;
@@ -379,7 +379,7 @@ const helmet: Helmet = Object.assign(
 
         const middlewareFunction = middlewareFunctions[middlewareIndex];
         if (middlewareFunction) {
-          middlewareIndex++;
+          middlewareIndex += 1;
           middlewareFunction(req, res, internalNext);
         } else {
           next();

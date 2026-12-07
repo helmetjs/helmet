@@ -21,13 +21,13 @@ describe("Cross-Origin-Resource-Policy middleware", () => {
     );
   });
 
-  (["same-origin", "same-site", "cross-origin"] as const).forEach((policy) => {
+  for (const policy of ["same-origin", "same-site", "cross-origin"] as const) {
     it(`sets "Cross-Origin-Resource-Policy: ${policy}" when told to`, async () => {
       await check(crossOriginResourcePolicy({ policy }), {
         "cross-origin-resource-policy": policy,
       });
     });
-  });
+  }
 
   it("throws when setting the policy to an invalid value", () => {
     const invalidValues = [

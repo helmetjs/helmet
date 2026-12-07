@@ -15,6 +15,30 @@ const exec = promisify(childProcess.exec);
 
 const root = path.resolve(import.meta.dirname, "..");
 
+const getSourceFilePaths = async (): Promise<Array<string>> =>
+  (await exec("git ls-files", { cwd: root })).stdout
+    .split(/\r?\n/gu)
+    .filter(
+      (file) => !EXTNAMES_THAT_DONT_HAVE_TO_BE_ASCII.has(path.extname(file)),
+    )
+    .filter(Boolean)
+    .map((line) => path.resolve(root, line));
+
+const getSourceFiles = async (): Promise<
+  Iterable<{ path: string; contents: Uint8Array }>
+> => {
+  const paths = await getSourceFilePaths();
+  return Promise.all(
+    paths.map(async (path) => ({
+      path,
+      contents: await fs.readFile(path),
+    })),
+  );
+};
+
+const isNormalAsciiByte = (byte: number): boolean =>
+  byte === NEWLINE || (byte >= SPACE && byte <= TILDE);
+
 describe("source files", () => {
   it('only has "normal" ASCII characters in the source files', async () => {
     const sourceFiles = await getSourceFiles();
@@ -30,27 +54,3 @@ describe("source files", () => {
     }
   });
 });
-
-const getSourceFiles = async (): Promise<
-  Iterable<{ path: string; contents: Uint8Array }>
-> => {
-  const paths = await getSourceFilePaths();
-  return Promise.all(
-    paths.map(async (path) => ({
-      path,
-      contents: await fs.readFile(path),
-    })),
-  );
-};
-
-const getSourceFilePaths = async (): Promise<Array<string>> =>
-  (await exec("git ls-files", { cwd: root })).stdout
-    .split(/\r?\n/gu)
-    .filter(
-      (file) => !EXTNAMES_THAT_DONT_HAVE_TO_BE_ASCII.has(path.extname(file)),
-    )
-    .filter(Boolean)
-    .map((line) => path.resolve(root, line));
-
-const isNormalAsciiByte = (byte: number): boolean =>
-  byte === NEWLINE || (byte >= SPACE && byte <= TILDE);

@@ -37,7 +37,7 @@ const getHeaderValueFromOptions = ({
   }
 
   const tokensSeen = new Set<ReferrerPolicyToken>();
-  tokens.forEach((token) => {
+  for (const token of tokens) {
     if (!ALLOWED_TOKENS.has(token)) {
       throw new Error(
         `Referrer-Policy received an unexpected policy token ${JSON.stringify(
@@ -53,7 +53,7 @@ const getHeaderValueFromOptions = ({
       );
     }
     tokensSeen.add(token);
-  });
+  }
 
   return tokens.join(",");
 };
@@ -65,7 +65,7 @@ function referrerPolicy(options: Readonly<ReferrerPolicyOptions> = {}) {
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
-  ) {
+  ): void {
     res.setHeader("Referrer-Policy", headerValue);
     next();
   };

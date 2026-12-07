@@ -10,6 +10,6 @@ export const errify = (err: unknown): Error =>
 export const isString = (value: unknown): value is string =>
   typeof value === "string";
 
-export const throwErrorIfExists = (err: null | Error) => {
+export const throwErrorIfExists = (err: null | Error): void => {
   if (err) throw err;
 };

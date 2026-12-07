@@ -5,7 +5,7 @@ import {
   createServer,
 } from "node:http";
 
-import supertest from "supertest";
+import supertest, { type Response } from "supertest";
 
 type MiddlewareFunction = (
   req: IncomingMessage,
@@ -16,7 +16,7 @@ type MiddlewareFunction = (
 export const check = async (
   middleware: MiddlewareFunction,
   expectedHeaders: Readonly<Record<string, string | null>>,
-) => {
+): Promise<Response> => {
   const app = createServer((req, res) => {
     res.setHeader("X-Powered-By", "Helmet test");
     middleware(req, res, (err) => {

@@ -30,7 +30,7 @@ function xFrameOptions(options: Readonly<XFrameOptionsOptions> = {}) {
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
-  ) {
+  ): void {
     res.setHeader("X-Frame-Options", headerValue);
     next();
   };

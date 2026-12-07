@@ -44,67 +44,38 @@ const EXTENSIONS_TO_PREPACK_CRUSH = new Set([
 const rootDir = path.join(import.meta.dirname, "..");
 const testFiles = path.join(rootDir, "test", "**");
 
-/**
- * Build a Helmet package into a tarball ready to be published with `npm publish`.
- */
-export const buildAndPack = async (
-  middlewareToBuild?: string,
-): Promise<string> => {
-  let entry: string;
-  let esm: boolean;
-  let packageOverrides: Record<string, unknown>;
-  let filesToCopy: readonly string[];
-
-  if (middlewareToBuild) {
-    const middlewareDir = path.join(rootDir, "middlewares", middlewareToBuild);
-    entry = path.join(middlewareDir, "index.ts");
-    esm = false;
-    packageOverrides = await readJsonObject(
-      path.join(middlewareDir, "package-overrides.json"),
-    );
-    filesToCopy = [
-      path.join(rootDir, "LICENSE"),
-      path.join(middlewareDir, "README.md"),
-      path.join(middlewareDir, "CHANGELOG.md"),
-    ];
-  } else {
-    entry = path.join(rootDir, "index.ts");
-    esm = true;
-    packageOverrides = {};
-    filesToCopy = [
-      path.join(rootDir, "LICENSE"),
-      path.join(rootDir, "README.md"),
-      path.join(rootDir, "CHANGELOG.md"),
-      path.join(rootDir, "SECURITY.md"),
-    ];
+const readJsonObject = async (
+  path: fsOriginal.PathLike,
+): Promise<Record<string, unknown>> => {
+  const result: unknown = JSON.parse(await fs.readFile(path, "utf8"));
+  if (typeof result !== "object" || result === null) {
+    throw new Error("Got a non-object from JSON.parse()");
   }
-
-  const distDir = await temporaryDirectory();
-
-  await Promise.all([
-    buildCjs({ entry, distDir }),
-    ...(esm ? [buildMjs({ entry, distDir })] : []),
-    buildTypes({ esm, entry, distDir }),
-    buildPackageJson({ esm, packageOverrides, distDir }),
-    copyStaticFiles({ filesToCopy, distDir }),
-  ]);
-
-  await prePackCrush(distDir);
-
-  const npmPackedTarball = await pack(distDir);
-
-  const crushedTarball = await postPackCrush(npmPackedTarball);
-
-  return crushedTarball;
+  return result as Record<string, unknown>;
 };
 
 const temporaryDirectory = (): Promise<string> =>
   fs.mkdtemp(path.join(os.tmpdir(), "helmet"));
 
+const rollupForJs = ({
+  entry,
+  distDir,
+}: Readonly<{ entry: string; distDir: string }>): Promise<RollupBuild> => {
+  return rollup({
+    input: entry,
+    plugins: [
+      rollupTypescript({
+        outDir: distDir,
+        exclude: [testFiles],
+      }),
+    ],
+  });
+};
+
 const buildCjs = async ({
   entry,
   distDir,
-}: Readonly<{ entry: string; distDir: string }>) => {
+}: Readonly<{ entry: string; distDir: string }>): Promise<void> => {
   const outputPath = path.join(distDir, "index.cjs");
 
   console.log(`Building ${outputPath}...`);
@@ -131,7 +102,7 @@ const buildCjs = async ({
 const buildMjs = async ({
   entry,
   distDir,
-}: Readonly<{ entry: string; distDir: string }>) => {
+}: Readonly<{ entry: string; distDir: string }>): Promise<void> => {
   const outputPath = path.join(distDir, "index.mjs");
 
   console.log(`Building ${outputPath}...`);
@@ -149,26 +120,15 @@ const buildMjs = async ({
   console.log(`Built ${outputPath}.`);
 };
 
-const rollupForJs = ({
-  entry,
-  distDir,
-}: Readonly<{ entry: string; distDir: string }>): Promise<RollupBuild> => {
-  return rollup({
-    input: entry,
-    plugins: [
-      rollupTypescript({
-        outDir: distDir,
-        exclude: [testFiles],
-      }),
-    ],
-  });
-};
-
 const buildTypes = async ({
   esm,
   entry,
   distDir,
-}: Readonly<{ esm: boolean; entry: string; distDir: string }>) => {
+}: Readonly<{
+  esm: boolean;
+  entry: string;
+  distDir: string;
+}>): Promise<void> => {
   console.log("Building types...");
 
   const bundle = await rollup({
@@ -178,7 +138,7 @@ const buildTypes = async ({
   });
 
   await Promise.all([
-    (async () => {
+    (async (): Promise<void> => {
       const cjsPath = path.join(distDir, "index.d.cts");
       await bundle.write({
         file: cjsPath,
@@ -186,7 +146,7 @@ const buildTypes = async ({
       });
       console.log(`Built ${cjsPath}.`);
     })(),
-    (async () => {
+    (async (): Promise<void> => {
       if (!esm) {
         return;
       }
@@ -210,7 +170,7 @@ const buildPackageJson = async ({
   esm: boolean;
   packageOverrides: Readonly<Record<string, unknown>>;
   distDir: string;
-}>) => {
+}>): Promise<void> => {
   const outputPath = path.join(distDir, "package.json");
 
   console.log(`Building ${outputPath}...`);
@@ -276,20 +236,13 @@ const buildPackageJson = async ({
   console.log(`Built ${outputPath}.`);
 };
 
-const readJsonObject = async (
-  path: fsOriginal.PathLike,
-): Promise<Record<string, unknown>> => {
-  const result: unknown = JSON.parse(await fs.readFile(path, "utf8"));
-  if (typeof result !== "object" || result === null) {
-    throw new Error("Got a non-object from JSON.parse()");
-  }
-  return result as Record<string, unknown>;
-};
-
 const copyStaticFiles = async ({
   filesToCopy,
   distDir,
-}: Readonly<{ filesToCopy: readonly string[]; distDir: string }>) => {
+}: Readonly<{
+  filesToCopy: readonly string[];
+  distDir: string;
+}>): Promise<void> => {
   await Promise.all(
     filesToCopy.map(async (source) => {
       const basename = path.basename(source);
@@ -370,6 +323,60 @@ const postPackCrush = async (originalTarGz: string): Promise<string> => {
     )}% the size)`,
   );
   return crushedTarGz;
+};
+
+/**
+ * Build a Helmet package into a tarball ready to be published with `npm publish`.
+ */
+export const buildAndPack = async (
+  middlewareToBuild?: string,
+): Promise<string> => {
+  let entry: string;
+  let esm: boolean;
+  let packageOverrides: Record<string, unknown>;
+  let filesToCopy: readonly string[];
+
+  if (middlewareToBuild) {
+    const middlewareDir = path.join(rootDir, "middlewares", middlewareToBuild);
+    entry = path.join(middlewareDir, "index.ts");
+    esm = false;
+    packageOverrides = await readJsonObject(
+      path.join(middlewareDir, "package-overrides.json"),
+    );
+    filesToCopy = [
+      path.join(rootDir, "LICENSE"),
+      path.join(middlewareDir, "README.md"),
+      path.join(middlewareDir, "CHANGELOG.md"),
+    ];
+  } else {
+    entry = path.join(rootDir, "index.ts");
+    esm = true;
+    packageOverrides = {};
+    filesToCopy = [
+      path.join(rootDir, "LICENSE"),
+      path.join(rootDir, "README.md"),
+      path.join(rootDir, "CHANGELOG.md"),
+      path.join(rootDir, "SECURITY.md"),
+    ];
+  }
+
+  const distDir = await temporaryDirectory();
+
+  await Promise.all([
+    buildCjs({ entry, distDir }),
+    ...(esm ? [buildMjs({ entry, distDir })] : []),
+    buildTypes({ esm, entry, distDir }),
+    buildPackageJson({ esm, packageOverrides, distDir }),
+    copyStaticFiles({ filesToCopy, distDir }),
+  ]);
+
+  await prePackCrush(distDir);
+
+  const npmPackedTarball = await pack(distDir);
+
+  const crushedTarball = await postPackCrush(npmPackedTarball);
+
+  return crushedTarball;
 };
 
 const isMain = process.argv[1] === import.meta.filename;

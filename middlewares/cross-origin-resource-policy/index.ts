@@ -21,7 +21,7 @@ function crossOriginResourcePolicy({
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
-  ) {
+  ): void {
     res.setHeader("Cross-Origin-Resource-Policy", policy);
     next();
   };

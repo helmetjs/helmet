@@ -5,7 +5,7 @@ function xContentTypeOptions() {
     _req: IncomingMessage,
     res: ServerResponse,
     next: () => void,
-  ) {
+  ): void {
     res.setHeader("X-Content-Type-Options", "nosniff");
     next();
   };
