@@ -9,7 +9,7 @@
 
 ### Removed
 
-- Dropped support for old Node versions. Node 14+ is now required
+- **Breaking:** Node 22+ is now required
 
 ## 0.5.0 - 2019-09-01
 
