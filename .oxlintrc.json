@@ -43,8 +43,7 @@
     "unicorn/consistent-assert": "off",
     "unicorn/explicit-length-check": "off",
     "unicorn/import-style": "off",
-    "unicorn/prefer-at": "off",
-    "unicorn/prefer-code-point": "off"
+    "unicorn/prefer-at": "off"
   },
   "overrides": [
     {

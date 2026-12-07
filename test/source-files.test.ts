@@ -7,9 +7,9 @@ import { promisify } from "node:util";
 const EXTNAMES_THAT_DONT_HAVE_TO_BE_ASCII: ReadonlySet<string> = new Set([
   ".md",
 ]);
-const NEWLINE = "\n".charCodeAt(0);
-const SPACE = " ".charCodeAt(0);
-const TILDE = "~".charCodeAt(0);
+const NEWLINE = 0x0a;
+const SPACE = 0x20;
+const TILDE = 0x7e;
 
 const exec = promisify(childProcess.exec);
 
