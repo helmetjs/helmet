@@ -8,6 +8,10 @@
 - The `XFrameOptionsOptions` type is no longer extensible. Only affects TypeScript users who were mis-using the type
 - No longer offer a specific error when trying to use `ALLOW-FROM`; it just says that it is unsupported. Only the error message has changed
 
+### Removed
+
+- **Breaking:** Node 22+ is now required
+
 ## 4.0.0 - 2020-12-21
 
 ### Removed

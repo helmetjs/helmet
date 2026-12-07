@@ -6,6 +6,10 @@
 
 - **Breaking:** directive values must now be a string, an array, or a `Set`; other iterables are no longer accepted. See [#557](https://github.com/helmetjs/helmet/issues/557)
 
+### Removed
+
+- **Breaking:** Node 22+ is now required
+
 ## 4.1.0 - 2026-07-11
 
 ### Changed

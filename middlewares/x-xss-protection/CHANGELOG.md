@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Removed
+
+- **Breaking:** Node 22+ is now required
+
 ## 2.0.0 - 2020-08-02
 
 ### Changed
