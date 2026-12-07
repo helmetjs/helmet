@@ -25,13 +25,13 @@ const getSourceFilePaths = async (): Promise<Array<string>> =>
     .map((line) => path.resolve(root, line));
 
 const getSourceFiles = async (): Promise<
-  Iterable<{ path: string; contents: Uint8Array }>
+  Iterable<{ sourcePath: string; contents: Uint8Array }>
 > => {
   const paths = await getSourceFilePaths();
   return Promise.all(
-    paths.map(async (path) => ({
-      path,
-      contents: await fs.readFile(path),
+    paths.map(async (sourcePath) => ({
+      sourcePath,
+      contents: await fs.readFile(sourcePath),
     })),
   );
 };
@@ -42,13 +42,13 @@ const isNormalAsciiByte = (byte: number): boolean =>
 describe("source files", () => {
   it('only has "normal" ASCII characters in the source files', async () => {
     const sourceFiles = await getSourceFiles();
-    for (const { path, contents } of sourceFiles) {
+    for (const { sourcePath, contents } of sourceFiles) {
       const abnormalByteIndex = contents.findIndex(
         (byte) => !isNormalAsciiByte(byte),
       );
       if (abnormalByteIndex !== -1) {
         throw new Error(
-          `${path} must only contain "normal" ASCII characters but contained abnormal byte at ${abnormalByteIndex}`,
+          `${sourcePath} must only contain "normal" ASCII characters but contained abnormal byte at ${abnormalByteIndex}`,
         );
       }
     }

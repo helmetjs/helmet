@@ -5,7 +5,8 @@
     "nursery": "off",
     "pedantic": "error",
     "perf": "error",
-    "restriction": "error"
+    "restriction": "error",
+    "suspicious": "error"
   },
   "env": { "node": true },
   "ignorePatterns": ["/coverage/"],
@@ -56,6 +57,7 @@
     {
       "files": ["test/**/*"],
       "rules": {
+        "import/no-named-as-default-member": "off",
         "import/no-relative-parent-imports": "off",
         "node/no-top-level-await": "off",
         "typescript/ban-ts-comment": [

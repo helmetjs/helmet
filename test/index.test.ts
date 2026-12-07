@@ -21,6 +21,13 @@ import xPoweredBy from "../middlewares/x-powered-by";
 import xXssProtection from "../middlewares/x-xss-protection";
 import { check } from "./helpers";
 
+const mockWarn = (t: TestContext) => t.mock.method(console, "warn", () => {});
+
+const assertWarns = ({ mock }: Mock<() => unknown>, message: string): void => {
+  assert.equal(mock.callCount(), 1);
+  assert.deepEqual(mock.calls[0]?.arguments, [message]);
+};
+
 describe("helmet", () => {
   const topLevel = helmet.default;
 
@@ -207,17 +214,6 @@ describe("helmet", () => {
   });
 
   describe("warnings", () => {
-    const mockWarn = (t: TestContext) =>
-      t.mock.method(console, "warn", () => {});
-
-    const assertWarns = (
-      { mock }: Mock<() => unknown>,
-      message: string,
-    ): void => {
-      assert.equal(mock.callCount(), 1);
-      assert.deepEqual(mock.calls[0]?.arguments, [message]);
-    };
-
     it("logs a warning when passing options to xPoweredBy", (t) => {
       const warn = mockWarn(t);
       // @ts-expect-error

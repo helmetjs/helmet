@@ -500,7 +500,8 @@ describe("Content-Security-Policy middleware", () => {
         () => {
           contentSecurityPolicy({
             directives: {
-              defaultSrc: invalidValue as never,
+              // @ts-expect-error
+              defaultSrc: invalidValue,
             },
           });
         },
@@ -557,7 +558,8 @@ describe("Content-Security-Policy middleware", () => {
     );
     assert.throws(
       () => {
-        contentSecurityPolicy({ useDefaults: false } as never);
+        // @ts-expect-error
+        contentSecurityPolicy({ useDefaults: false });
       },
       {
         message:

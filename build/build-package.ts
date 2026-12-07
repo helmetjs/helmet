@@ -45,13 +45,13 @@ const rootDir = path.join(import.meta.dirname, "..");
 const testFiles = path.join(rootDir, "test", "**");
 
 const readJsonObject = async (
-  path: fsOriginal.PathLike,
+  jsonPath: fsOriginal.PathLike,
 ): Promise<Record<string, unknown>> => {
-  const result: unknown = JSON.parse(await fs.readFile(path, "utf8"));
+  const result: unknown = JSON.parse(await fs.readFile(jsonPath, "utf8"));
   if (typeof result !== "object" || result === null) {
     throw new Error("Got a non-object from JSON.parse()");
   }
-  return result as Record<string, unknown>;
+  return { ...result };
 };
 
 const temporaryDirectory = (): Promise<string> =>
