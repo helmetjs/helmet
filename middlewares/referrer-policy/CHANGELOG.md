@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 - 2026-12-08
 
 ### Changed
 
@@ -9,14 +9,9 @@
 
 ### Removed
 
+- **Breaking:** Dropped support for old Node versions. Node 10+ is now required
 - **Breaking:** Node 22+ is now required
 - **Breaking:** the empty string is no longer a valid policy
-
-## 2.0.0 - Unreleased
-
-### Removed
-
-- **Breaking:** Dropped support for old Node versions. Node 10+ is now required
 
 ## 1.2.0 - 2019-05-03
 

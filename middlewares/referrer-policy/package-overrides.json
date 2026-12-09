@@ -3,7 +3,7 @@
   "author": "Evan Hahn <me@evanhahn.com> (https://evanhahn.com)",
   "contributors": [],
   "description": "Middleware to set the Referrer-Policy HTTP header",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "keywords": [
     "express",
     "security",
